@@ -1,0 +1,14 @@
+{
+  "name": "opendesign",
+  "version": "0.1.0",
+  "description": "AI-assisted requirements management for Claude Code. Initialize and maintain a structured opendesign/ directory with context-aware loading so AI reads only what it needs.",
+  "author": "OpenDesign",
+  "homepage": "https://github.com/example/opendesign",
+  "skills": [
+    "opendesign-init",
+    "opendesign-context"
+  ],
+  "commands": [
+    "opendesign/init"
+  ]
+}
