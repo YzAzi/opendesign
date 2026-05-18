@@ -1,0 +1,30 @@
+{
+  "id": "00-product-discovery",
+  "name": "00-product-discovery",
+  "title": "Product Discovery: OpenDesign MVP定义与实现计划",
+  "description": "",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "YzAzi",
+  "assignee": "YzAzi",
+  "createdAt": "2026-05-15",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "05-15-01-opendesign-claude-mvp",
+    "05-15-02-opendesign-codex-adapter",
+    "05-15-03-opendesign-trellis-enhance"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}
