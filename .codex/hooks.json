@@ -10,6 +10,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -X utf8 .codex/hooks/opendesign-session-start.py",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

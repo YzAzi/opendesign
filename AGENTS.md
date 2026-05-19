@@ -19,3 +19,29 @@ If you're using Codex or another agent-capable tool, additional project-scoped h
 Managed by Trellis. Edits outside this block are preserved; edits inside may be overwritten by a future `trellis update`.
 
 <!-- TRELLIS:END -->
+
+<!-- OPENDESIGN:START -->
+# OpenDesign Instructions
+
+OpenDesign is a requirements context layer for AI coding assistants. It creates an `opendesign/` directory with a lightweight index (`index.yaml`), a requirements document (`prd.md`), and a context manifest (`context/current.json`) that tells AI which files to read and which to skip.
+
+## Quick Start
+
+- **Initialize**: Run `@opendesign-init` to create `opendesign/prd.md`, `opendesign/index.yaml`, and `opendesign/context/current.json` in your project root.
+- **Load context**: Run `@opendesign-context` before starting any development task. It reads the index and context manifest and loads only the `must_read` files.
+
+## Key Rules
+
+1. **Index first** — Always read `opendesign/index.yaml` before any other OpenDesign file. It is lightweight and shows the module/requirement topology.
+2. **Context second** — Read `opendesign/context/current.json` to scope the file list for the current task.
+3. **Only must_read** — Load only files listed in `must_read`. Do not preload `may_need` or `do_not_read_by_default`.
+4. **Output before coding** — Summarize the loaded REQ IDs, modules, and acceptance criteria before writing any code.
+
+## Agents
+
+- `.codex/agents/opendesign-init.toml` — Initializes the `opendesign/` directory with the three MVP files.
+- `.codex/agents/opendesign-context.toml` — Loads scoped requirements context before development.
+
+Managed by OpenDesign. Edits outside this block are preserved; edits inside may be overwritten by a future OpenDesign update.
+
+<!-- OPENDESIGN:END -->
