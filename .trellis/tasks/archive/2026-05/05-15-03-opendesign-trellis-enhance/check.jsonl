@@ -1,0 +1,3 @@
+{"file": ".trellis/tasks/05-15-00-product-discovery/prd.md", "reason": "父任务PRD — AC: 映射规则定义、task创建提示、REQ ID引用、不破坏无Trellis链路"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec 规则5 — 验证约定与Core Spec一致"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "验证约定文档不违反安全规则"}
