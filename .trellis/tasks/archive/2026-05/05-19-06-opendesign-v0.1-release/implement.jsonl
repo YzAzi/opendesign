@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/validation-report.md", "reason": "Validation report — 确认40/40 PASS，无release blocker"}
+{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/release-blockers.md", "reason": "Release blockers — 确认无P0阻塞"}
+{"file": "docs/RELEASE-NOTES-v0.1.0.md", "reason": "Release notes — 确认与v0.1.0实际能力一致"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "组件规范 — 验证Plugin包和Agent结构符合规范"}
