@@ -80,8 +80,8 @@ Updated: YYYY-MM-DD
 
 ## 5. Functional Requirements
 ### REQ-001 <Requirement Title>
-**Priority**: P0
-**Status**: Draft
+**Priority**: P0 | P1 | P2 | P3
+**Status**: Draft | Confirmed | In-Progress | Done
 **Owner**: <owner>
 **Module**: <module-name-or-core>
 <Requirement description>

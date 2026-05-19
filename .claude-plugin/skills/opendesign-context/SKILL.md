@@ -116,7 +116,42 @@ If `affected_requirements` or `affected_modules` is empty (initial state, no sco
 
 ---
 
-## Step 6: Confirm Scope Before Coding
+## Step 6: Trellis Detection (if present)
+
+Check if Trellis is available:
+
+```bash
+test -d .trellis && echo "TRELLIS_EXISTS" || echo "NO_TRELLIS"
+```
+
+**If TRELLIS_EXISTS**:
+
+1. Check for an active Trellis task:
+   ```bash
+   python3 ./.trellis/scripts/task.py current --source
+   ```
+2. If an active task exists, note it in the context summary.
+3. If no active task and `suggested_tasks` in `current.json` is non-empty, suggest:
+   ```
+   Trellis detected. Suggested task titles from context manifest:
+     - <task-title-1>
+     - <task-title-2>
+
+   Create a task:
+     python3 ./.trellis/scripts/task.py create "<task-title>"
+   ```
+4. If no active task and `suggested_tasks` is empty, do not fabricate task titles. Instead:
+   ```
+   Trellis detected. No suggested task titles in the context manifest.
+   Create a task manually:
+     python3 ./.trellis/scripts/task.py create "<your task title>"
+   ```
+
+**If NO_TRELLIS**: No Trellis output. Proceed to scope confirmation.
+
+---
+
+## Step 7: Confirm Scope Before Coding
 
 Ask the user to confirm the scope before proceeding. Do NOT start coding until the user confirms.
 
@@ -151,7 +186,20 @@ After completing development work, check whether the context manifest needs upda
    - Adjust `must_read` if new files are always needed
    - Add cross-module files to `may_need` if appropriate
 
-If `.trellis/` exists, suggest that the user may want to update their Trellis task's context as well.
+If `.trellis/` exists, check for an active task first:
+
+```bash
+python3 ./.trellis/scripts/task.py current --source
+```
+
+If an active task exists, suggest updating the Trellis task's context:
+
+```
+(Optional) Requirements changed -- consider updating your Trellis task:
+  python3 ./.trellis/scripts/task.py add-context <task-dir> implement "<file>" "<reason>"
+```
+
+Do not nag if no task is active.
 
 ---
 
