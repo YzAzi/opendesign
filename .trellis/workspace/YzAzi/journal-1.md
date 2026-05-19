@@ -105,3 +105,36 @@ Ported OpenDesign Claude MVP to Codex platform. Created opendesign-init and open
 ### Next Steps
 
 - None - task complete
+
+
+## Session 4: OpenDesign Trellis Bridge — convention document
+
+**Date**: 2026-05-19
+**Task**: OpenDesign Trellis Bridge — convention document
+**Branch**: `main`
+
+### Summary
+
+Defined OpenDesign-Trellis integration conventions in .trellis/spec/guides/opendesign-trellis-bridge.md. Covers detection logic, context manifest-to-implement.jsonl mapping, task creation hints, and REQ ID reference convention. Parent task 05-15-00-product-discovery archived — all 3 MVP steps complete.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `0945d22` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
