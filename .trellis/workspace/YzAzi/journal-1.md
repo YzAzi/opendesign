@@ -169,3 +169,36 @@ Executed 40-item end-to-end validation across 7 areas. 37/40 PASS, 0 release blo
 ### Next Steps
 
 - None - task complete
+
+
+## Session 6: OpenDesign v0.1.0 Release Polish — 4 bugs fixed, 40/40 PASS
+
+**Date**: 2026-05-19
+**Task**: OpenDesign v0.1.0 Release Polish — 4 bugs fixed, 40/40 PASS
+**Branch**: `main`
+
+### Summary
+
+Fixed BUG-001 (Trellis Point B detection), BUG-002 (Point C add-context command), BUG-003/004 (template value hints). Created docs/RELEASE-NOTES-v0.1.0.md. Re-validation: 40/40 PASS. v0.1.0 ready for release.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `184cc61` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
