@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 6
+- **Total Sessions**: 7
 - **Last Active**: 2026-05-19
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~204 | Active |
+| `journal-1.md` | ~237 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 7 | 2026-05-19 | OpenDesign v0.1.0 Release — tagged | `3c9f667` | `main` |
 | 6 | 2026-05-19 | OpenDesign v0.1.0 Release Polish — 4 bugs fixed, 40/40 PASS | `184cc61` | `main` |
 | 5 | 2026-05-19 | OpenDesign MVP Validation — 40-item E2E test | - | `main` |
 | 4 | 2026-05-19 | OpenDesign Trellis Bridge — convention document | `0945d22` | `main` |

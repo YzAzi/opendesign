@@ -202,3 +202,36 @@ Fixed BUG-001 (Trellis Point B detection), BUG-002 (Point C add-context command)
 ### Next Steps
 
 - None - task complete
+
+
+## Session 7: OpenDesign v0.1.0 Release — tagged
+
+**Date**: 2026-05-19
+**Task**: OpenDesign v0.1.0 Release — tagged
+**Branch**: `main`
+
+### Summary
+
+Executed release preparation: verified all Claude Plugin + Codex adapter files, fixed stale RELEASE-NOTES limitation, created docs/RELEASE-v0.1.0.md announcement. Tagged v0.1.0 (annotated, not pushed). All 6 prep steps PASS.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3c9f667` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
