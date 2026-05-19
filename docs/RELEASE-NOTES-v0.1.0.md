@@ -24,9 +24,9 @@ OpenDesign v0.1.0 is the MVP release. It enables AI coding assistants to initial
 
 ## Known Limitations
 
-- **Trellis Bridge**: Trellis detection during context loading (Point B) and actionable post-dev context update hints (Point C) are implemented in v0.1.0. The bridge convention document covers the full integration plan. Trellis Bridge support is labeled as beta in this release.
 - **Template language**: Implementation templates use English; Core Spec reference is in Chinese. Both are structurally identical.
 - **MVP scope limited to init + context**: discover, change, impact, review, advise, and check commands are planned for future releases.
+- **Trellis Bridge is beta**: While the full Trellis Bridge integration (Point A init detection, Point B context-loading detection, Point C post-dev context update hints) is implemented, it has not been exhaustively tested across all Trellis workflow scenarios.
 
 ## Next Iteration (v0.2.0)
 
