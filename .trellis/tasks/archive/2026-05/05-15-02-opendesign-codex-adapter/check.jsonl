@@ -1,0 +1,6 @@
+{"file": ".trellis/tasks/05-15-00-product-discovery/prd.md", "reason": "父任务PRD — 验收标准，确认Codex适配满足AC"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-directory-structure.md", "reason": "Core Spec — 验证agent创建的3文件与规范一致"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec — 验证agent行为规则与Claude skill一致"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "验证Agent TOML格式正确：递归守卫、multi_agent禁用"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "验证hooks.json格式和hook脚本安全合规"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "验证禁止模式：无硬编码路径、UTF-8编码、subprocess安全"}
