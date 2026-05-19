@@ -1,0 +1,9 @@
+{"file": ".trellis/tasks/05-15-00-product-discovery/prd.md", "reason": "父任务PRD — MVP范围、4步验收标准、ADR决策"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-directory-structure.md", "reason": "Core Spec — 验证init创建的3文件结构"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-prd-template.md", "reason": "Core Spec — 验证prd.md格式"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-index-schema.md", "reason": "Core Spec — 验证index.yaml schema"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-schema.md", "reason": "Core Spec — 验证context/current.json schema"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec — 验证上下文选择规则行为"}
+{"file": ".trellis/tasks/archive/2026-05/05-15-01-opendesign-claude-mvp/prd.md", "reason": "Claude MVP PRD — AC: plugin包、slash command、fallback路径"}
+{"file": ".trellis/tasks/archive/2026-05/05-15-02-opendesign-codex-adapter/prd.md", "reason": "Codex适配 PRD — AC: TOML agent、hooks、AGENTS.md"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Bridge约定 — 验证Trellis检测和桥接行为"}
