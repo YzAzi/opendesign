@@ -1,0 +1,30 @@
+{
+  "id": "01-opendesign-v0.2-planning",
+  "name": "01-opendesign-v0.2-planning",
+  "title": "OpenDesign v0.2.0 功能规划",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "YzAzi",
+  "assignee": "YzAzi",
+  "createdAt": "2026-05-19",
+  "completedAt": "2026-05-20",
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "05-20-opendesign-v0.2-discover-modules",
+    "05-20-opendesign-v0.2-prd-review-advise",
+    "05-20-opendesign-v0.2-change-impact"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}
