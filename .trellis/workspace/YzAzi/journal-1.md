@@ -303,3 +303,36 @@ Executed release preparation: verified all Claude Plugin + Codex adapter files, 
 ### Next Steps
 
 - None - task complete
+
+
+## Session 10: OpenDesign v0.2: release polish
+
+**Date**: 2026-05-21
+**Task**: OpenDesign v0.2: release polish
+**Branch**: `main`
+
+### Summary
+
+v0.2.0 发布文档收尾：plugin.json 版本号 0.1.0→0.2.0、skills/commands 数组更新；新增 CHANGELOG.md（v0.2.0 全部变更）；新增 RELEASE.md（中文发布公告）。v0.2 正式可发布。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `84ad86b` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
