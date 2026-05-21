@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 7
-- **Last Active**: 2026-05-19
+- **Total Sessions**: 8
+- **Last Active**: 2026-05-21
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~237 | Active |
+| `journal-1.md` | ~270 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 8 | 2026-05-21 | OpenDesign v0.2: change + impact commands | `15e742f` | `main` |
 | 7 | 2026-05-19 | OpenDesign v0.1.0 Release — tagged | `3c9f667` | `main` |
 | 6 | 2026-05-19 | OpenDesign v0.1.0 Release Polish — 4 bugs fixed, 40/40 PASS | `184cc61` | `main` |
 | 5 | 2026-05-19 | OpenDesign MVP Validation — 40-item E2E test | - | `main` |

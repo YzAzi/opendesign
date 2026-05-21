@@ -235,3 +235,36 @@ Executed release preparation: verified all Claude Plugin + Codex adapter files, 
 ### Next Steps
 
 - None - task complete
+
+
+## Session 8: OpenDesign v0.2: change + impact commands
+
+**Date**: 2026-05-21
+**Task**: OpenDesign v0.2: change + impact commands
+**Branch**: `main`
+
+### Summary
+
+实现 /opendesign:change (REQ-004) 和 /opendesign:impact (REQ-006) 双平台命令。change: 写操作,创建变更记录到 changes/ 目录,更新 prd.md/modules/index.yaml。impact: 只读分析,基于依赖图输出 L1-L5 级联影响报告。共 8 个文件: Claude plugin skill + fallback skill + command + Codex agent 各 2 套。同步更新 opendesign-trellis-bridge spec (Point C/D)。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `15e742f` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
