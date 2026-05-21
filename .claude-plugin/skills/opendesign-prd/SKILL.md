@@ -27,6 +27,7 @@ Rules:
 - Output the draft for user review before finalizing.
 - Do not silently fail -- always produce a report with reasoning.
 - **Never dual-write full REQ content** to both `prd.md` and a REQ file.
+- **Detect module owners** by checking `opendesign/ownership.yaml` and running `git log` on module code paths. Owner candidates are presented for user confirmation before writing. Never silently write owner info.
 
 ---
 
@@ -53,6 +54,21 @@ If MISSING: suggest `/opendesign:init` first. Stop.
 ## Step 2: Read Existing State
 
 Read `index.yaml`, existing REQ files (`ls opendesign/requirements/`) with their YAML frontmatter and Markdown body, existing `prd.md`, module files, and context manifest.
+
+Also check for existing owner assignments and detect new candidates:
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "OWNERSHIP_EXISTS" || echo "OWNERSHIP_NEW"
+```
+
+If `OWNERSHIP_NEW` or modules without owners detected, run git log for owner candidates:
+
+```bash
+# For each module referenced by REQs, get recent committers
+git log --format='%an <%ae>' -- <module_path_glob> 2>/dev/null | sort | uniq -c | sort -rn | head -5
+```
+
+Never silently write -- only present candidates for user confirmation in Step 6.
 
 ---
 
@@ -102,7 +118,15 @@ All frontmatter fields required. Slug from title (kebab-case). Never overwrite w
 
 ## Step 6: Present Draft to User
 
-Show REQ files to create/update and PRD summary structure. Wait for confirmation.
+Show REQ files to create/update and PRD summary structure. Include owner candidates detected from git log alongside module assignments. Ask user to confirm or modify owner assignments. Wait for confirmation before writing.
+
+```
+Module Owners (from git log / ownership.yaml):
+  auth: Alice <alice@example.com> (existing owner)
+  billing: Bob <bob@example.com> (detected from git log -- 15 commits) -- NEW
+
+Confirm owner assignments? I will write to opendesign/ownership.yaml after confirmation.
+```
 
 ---
 
@@ -124,13 +148,31 @@ Sync requirements from REQ file frontmatter. Update `updated` field.
 
 ---
 
-## Step 10: Update context/current.json (if exists)
+## Step 10: Write ownership.yaml (if owner changes confirmed)
+
+If user confirmed owner assignments in Step 6, write `opendesign/ownership.yaml`:
+
+```yaml
+# OpenDesign Module Ownership
+# Auto-detected from git log and confirmed by user.
+# Format: module-name: "Name <email>"
+# Updated: <YYYY-MM-DD>
+
+auth: "Alice <alice@example.com>"
+billing: "Bob <bob@example.com>"
+```
+
+Only write if user explicitly confirmed. Merge with existing entries if `ownership.yaml` already exists.
+
+---
+
+## Step 11: Update context/current.json (if exists)
 
 Update `affected_requirements` and `must_read` to include all REQ files.
 
 ---
 
-## Step 11: Report Result
+## Step 12: Report Result
 
 ```
 OpenDesign PRD complete.
@@ -142,9 +184,13 @@ Written:
 Updated:
   opendesign/prd.md (summary view -- <N> REQs, <N> modules)
   opendesign/index.yaml (requirements section synced)
+
+Owner assignments:
+  Created/Updated: opendesign/ownership.yaml (<N> modules assigned)
+  Or: "No owner changes made."
 ```
 
-Next steps: Review REQ files, review prd.md, run `/opendesign:review`, run `/opendesign:discover`.
+Next steps: Review REQ files, review prd.md, review opendesign/ownership.yaml, run `/opendesign:review`, run `/opendesign:discover`.
 
 ### Trellis Detection
 
@@ -166,6 +212,8 @@ If exists, suggest creating a Trellis task.
 | `index.yaml` missing | Stop, suggest `/opendesign:init` |
 | No `modules/` directory | Generate from index.yaml only |
 | REQ ID collision or gap | Report, don't reassign silently |
+| `git log` returns no results | Note "No committers found" in owner candidates; skip owner detection |
+| User declines all owner confirmations | Do not write `ownership.yaml`; note in report |
 
 ---
 
@@ -176,3 +224,4 @@ If exists, suggest creating a Trellis task.
 3. Read `index.yaml` for module-to-REQ mapping.
 4. Read `modules/<module-name>.md` for module details.
 5. Refer to REQ IDs in commit messages and Trellis task descriptions.
+6. Read `opendesign/ownership.yaml` to identify module owners for questions and code review.

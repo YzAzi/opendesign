@@ -20,6 +20,7 @@ You are already the dispatched sub-agent -- do NOT spawn another agent. Execute 
 - Do not silently fail.
 - **Discover does NOT generate REQ files.** REQ files are managed by `@opendesign-prd` and `@opendesign-change`.
 - **Discover reads `related_files` from REQ file frontmatter** to help build module-code path associations.
+- **Discover detects module owners** by running `git log --format='%an <%ae>' -- <path>` on module code paths. Owner candidates are presented for user confirmation before writing to `opendesign/ownership.yaml`. Never silently write owner info.
 
 ---
 
@@ -51,6 +52,24 @@ For each REQ file, read YAML frontmatter. Extract `related_files`. These code pa
 
 Detect project descriptor, scan directories, check monorepo, look for documentation.
 
+### 2.8 Detect Module Owners (git log)
+
+Run git log for recent committers to each identified module's code paths:
+
+```bash
+git log --format='%an <%ae>' -- <module_path_glob> 2>/dev/null | sort | uniq -c | sort -rn | head -5
+```
+
+Check for existing ownership.yaml:
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "OWNERSHIP_EXISTS" || echo "OWNERSHIP_NEW"
+```
+
+If EXISTS, preserve existing entries. Only suggest updates for modules where git log shows a different primary committer.
+
+**Rules**: Only suggest owners; NEVER silently write. Format: `module-name: "Name <email>"`.
+
 ---
 
 ## Step 3: Classify Modules
@@ -64,11 +83,20 @@ Standard classification rules. For assigning REQ IDs:
 
 ## Step 4: Output Best-Guess Analysis
 
-Include REQ file associations found. Use `⚠ Uncertain` for low confidence.
+Include REQ file associations and owner candidates found. Show detected owners alongside each module. Use `⚠ Uncertain` for low confidence.
+
+```
+Owner candidates (from git log):
+  auth: Alice <alice@example.com> (12 commits, 75%)
+  shared: Charlie <charlie@example.com> (8 commits, 100%)
+  dashboard: (no committers -- new module)
+```
 
 ---
 
 ## Step 5: Confirm with User
+
+Include owner confirmation alongside module confirmation. Show detected owner candidates and ask user to confirm or modify. Always wait for explicit user confirmation before writing `opendesign/ownership.yaml`.
 
 ---
 
@@ -80,13 +108,31 @@ Template includes REQ links: `- REQ-NNN: <title> (<status>) -- see opendesign/re
 
 ## Step 7: Update index.yaml
 
-Update modules section. Preserve existing entries.
+Update modules section. Populate `owners` field for each module from confirmed owner assignments. Preserve existing entries.
 
 ---
 
-## Step 8: Report Result
+## Step 8: Write ownership.yaml
 
-Report created/skipped modules. Include REQ file associations used.
+If user confirmed owner assignments in Step 5, write `opendesign/ownership.yaml`:
+
+```yaml
+# OpenDesign Module Ownership
+# Auto-detected from git log and confirmed by user.
+# Format: module-name: "Name <email>"
+# Updated: <YYYY-MM-DD>
+
+auth: "Alice <alice@example.com>"
+shared: "Charlie <charlie@example.com>"
+```
+
+Only write if user explicitly confirmed. Merge with existing entries if `ownership.yaml` already exists.
+
+---
+
+## Step 9: Report Result
+
+Report created/skipped modules. Include REQ file associations and owner assignments made.
 
 ### Trellis Detection
 
@@ -112,6 +158,7 @@ Standard Trellis detection.
 4. Read `prd.md` for product context and REQ overview.
 5. Cross-module work should check dependent modules' files.
 6. Module files bridge REQs (REQ files) and implementation details (code paths).
+7. Read `opendesign/ownership.yaml` to identify module owners for questions and code review.
 """
 
 [features]

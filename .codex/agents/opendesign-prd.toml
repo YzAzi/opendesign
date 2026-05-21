@@ -21,6 +21,7 @@ You are already the dispatched sub-agent -- do NOT spawn another agent. Execute 
 - New REQ IDs: `REQ-NNN` (three-digit zero-padded). Slug from title (kebab-case).
 - Output draft for user review before finalizing.
 - Never dual-write full REQ content to both prd.md and REQ files.
+- **Detect module owners** by checking `opendesign/ownership.yaml` and running `git log --format='%an <%ae>' -- <path>` on module code paths. Owner candidates are presented for user confirmation. Never silently write owner info.
 
 ---
 
@@ -47,6 +48,20 @@ If MISSING: suggest `@opendesign-init`. Stop.
 ## Step 2: Read Existing State
 
 Read `index.yaml`, REQ files (`ls opendesign/requirements/` with YAML frontmatter + body), existing `prd.md`, module files, context manifest.
+
+Also check for existing owner assignments:
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "OWNERSHIP_EXISTS" || echo "OWNERSHIP_NEW"
+```
+
+If modules lack owners, run git log for candidates:
+
+```bash
+git log --format='%an <%ae>' -- <module_path_glob> 2>/dev/null | sort | uniq -c | sort -rn | head -5
+```
+
+Never silently write -- only present candidates for user confirmation.
 
 ---
 
@@ -95,7 +110,7 @@ All fields required. owner_override always null. Keep created date if updating e
 
 ## Step 6: Present Draft
 
-Show REQ files to create/update and prd.md summary structure. Wait for confirmation.
+Show REQ files to create/update and prd.md summary structure. Include owner candidates detected from git log alongside module assignments. Ask user to confirm or modify. Wait for confirmation.
 
 ---
 
@@ -117,15 +132,32 @@ Sync requirements from REQ file frontmatter. Update `updated` field.
 
 ---
 
-## Step 10: Update context/current.json (if exists)
+## Step 10: Write ownership.yaml (if owner changes confirmed)
+
+If user confirmed owner assignments in Step 6, write `opendesign/ownership.yaml`:
+
+```yaml
+# OpenDesign Module Ownership
+# Auto-detected from git log and confirmed by user.
+# Format: module-name: "Name <email>"
+# Updated: <YYYY-MM-DD>
+
+auth: "Alice <alice@example.com>"
+```
+
+Only write if user explicitly confirmed. Merge with existing entries if `ownership.yaml` already exists.
+
+---
+
+## Step 11: Update context/current.json (if exists)
 
 Update `affected_requirements` and `must_read` to include all REQ files.
 
 ---
 
-## Step 11: Report Result
+## Step 12: Report Result
 
-Report created/updated files. Next steps: review REQ files, run `@opendesign-review`, run `@opendesign-discover`.
+Report created/updated files including ownership.yaml if written. Next steps: review REQ files, review opendesign/ownership.yaml, run `@opendesign-review`, run `@opendesign-discover`.
 
 ### Trellis Detection
 
@@ -142,6 +174,8 @@ Detect Trellis. If exists, suggest task creation.
 | `prd.md` not found | Generate REQ files from index.yaml; create new prd.md as summary |
 | No `modules/` directory | Generate from index.yaml only |
 | REQ ID collision or gap | Report, don't reassign silently |
+| `git log` returns no results | Note "No committers found" in owner candidates; skip owner detection |
+| User declines all owner confirmations | Do not write `ownership.yaml`; note in report |
 
 ---
 
@@ -152,6 +186,7 @@ Detect Trellis. If exists, suggest task creation.
 3. Read `index.yaml` for module-to-REQ mapping.
 4. Read `modules/<module-name>.md` for module details.
 5. Refer to REQ IDs in commit messages and Trellis task descriptions.
+6. Read `opendesign/ownership.yaml` to identify module owners for questions and code review.
 """
 
 [features]

@@ -3,7 +3,9 @@
   "version": "0.3.0",
   "description": "AI-assisted requirements management for Claude Code. Initialize and maintain a structured opendesign/ directory with context-aware loading so AI reads only what it needs.",
   "author": "OpenDesign",
-  "homepage": "https://github.com/example/opendesign",
+  "homepage": "https://github.com/YzAzi/opendesign",
+  "repository": "https://github.com/YzAzi/opendesign",
+  "keywords": ["requirements", "ai-assisted", "specification", "design-docs", "claude-code"],
   "skills": [
     "opendesign-init",
     "opendesign-context",
@@ -13,7 +15,8 @@
     "opendesign-advise",
     "opendesign-change",
     "opendesign-impact",
-    "opendesign-migrate"
+    "opendesign-migrate",
+    "opendesign-check"
   ],
   "commands": [
     "opendesign/init",
@@ -23,6 +26,7 @@
     "opendesign/advise",
     "opendesign/change",
     "opendesign/impact",
-    "opendesign/migrate"
+    "opendesign/migrate",
+    "opendesign/check"
   ]
 }

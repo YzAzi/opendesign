@@ -30,6 +30,7 @@ Rules:
 - Do not silently fail -- always produce a report with reasoning.
 - **Discover does NOT generate REQ files.** REQ files are managed by `/opendesign:prd` and `/opendesign:change`.
 - **Discover reads `related_files` from REQ file frontmatter** to help build module-code path associations.
+- **Discover detects module owners** by running `git log` on module code paths. Owner candidates are presented for user confirmation before writing to `opendesign/ownership.yaml`. Never silently write owner info.
 
 ---
 
@@ -147,6 +148,35 @@ ls docs/ ARCHITECTURE.md CONTRIBUTING.md CODEBUDDY.md 2>/dev/null
 
 If any of these exist, scan them for module names, component descriptions, or architecture diagrams.
 
+### 2.8 Detect Module Owners (git log)
+
+For each identified module, detect potential owners by checking the most recent committers to the module's code paths.
+
+Run git log to get recent committers by email:
+
+```bash
+git log --format='%an <%ae>' -- <module_path_glob> 2>/dev/null | sort | uniq -c | sort -rn | head -5
+```
+
+Replace `<module_path_glob>` with the module's primary path (e.g., `src/auth/**` or `src/auth/`). If `git log` returns no results (e.g., new module with no commits), note that owner information is unavailable.
+
+For each module, record:
+- The top committers (name, email, commit count)
+- Whether the committer list is from an existing `opendesign/ownership.yaml` (read it first if it exists)
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "OWNERSHIP_EXISTS" || echo "OWNERSHIP_NEW"
+```
+
+If `OWNERSHIP_EXISTS`, read it and compare with git log results. If ownership.yaml has entries for modules that are no longer found, flag them for review.
+
+**Rules for owner detection**:
+- Only suggest owners; do NOT silently write to `ownership.yaml`. User must explicitly confirm.
+- If a module has no git history (new project, new module), note "No committers found -- assign manually."
+- Deduplicate committers: if the same person appears with different email variations, consolidate under the most recent email.
+- The `ownership.yaml` format is a simple mapping: `module-name: "Name <email>"`.
+- If ownership.yaml already exists and has entries for current modules, preserve them and only suggest updates for modules that have no owner or where git log shows a different primary committer.
+
 ---
 
 ## Step 3: Classify Modules
@@ -230,15 +260,23 @@ Identified modules:
     Signal: clear feature directory with auth-specific files
     REQ association: related_files from REQ-001 match src/auth/
     Confidence: High
+    Owner candidates (git log): Alice <alice@example.com> (12 commits), Bob <bob@example.com> (3 commits)
 
   ✓ shared -- src/shared -- requirements: [REQ-002] -- depends: []
     Signal: imported by multiple feature modules
     Confidence: High
+    Owner candidates (git log): Charlie <charlie@example.com> (8 commits)
 
   ⚠ Uncertain dashboard -- src/dashboard -- requirements: [] -- depends: [shared]
     Signal: directory found but contents unclear
     Reason: Directory contains only one file; may be part of another module
     Recommendation: Confirm whether dashboard is a standalone module or part of another module
+    Owner candidates (git log): No committers found -- new module
+
+Owner Summary (from git log):
+  auth: Alice <alice@example.com> (12 commits) -- 75% of commits
+  shared: Charlie <charlie@example.com> (8 commits) -- 100% of commits
+  dashboard: (none -- new module)
 ```
 
 Confidence levels:
@@ -260,7 +298,15 @@ After outputting the analysis, ask the user to confirm:
 - 是否有遗漏的模块？
 - 依赖关系是否正确？
 
-我会根据你的反馈生成或更新模块文件。
+Owner 检测结果（基于 git log）：
+  以下是自动检测的模块负责人。请确认或修改：
+
+  auth: Alice <alice@example.com> (12 commits, 75%)
+  shared: Charlie <charlie@example.com> (8 commits, 100%)
+  dashboard: (无提交记录 -- 请手动指定负责人)
+
+  确认后将写入 opendesign/ownership.yaml。
+  如需修改，请提供正确的负责人名称和邮箱。
 ```
 
 Wait for the user's response before proceeding to write files.
@@ -354,9 +400,57 @@ Write the updated `opendesign/index.yaml`. Preserve all other top-level keys (`v
 
 Update the `updated` field to today's date.
 
+### 7.4 Update owners in index.yaml
+
+If the user confirmed owner assignments in Step 5, update the `owners` field for each module entry in `index.yaml`:
+
+```yaml
+modules:
+  - name: <module-name>
+    description: <one-line summary>
+    owners: ["Name <email>"]
+    paths: [<source-root>/<module>/**]
+    requirements: [REQ-NNN, REQ-NNN]
+    depends_on: [<other-module>]
+```
+
+Populate `owners` from the confirmed assignments. If the user did not confirm an owner for a module, leave `owners: []`.
+
 ---
 
-## Step 8: Report Result
+## Step 8: Write ownership.yaml
+
+If the user confirmed owner assignments in Step 5, write `opendesign/ownership.yaml`:
+
+```yaml
+# OpenDesign Module Ownership
+# Auto-detected from git log and confirmed by user.
+# Format: module-name: "Name <email>"
+# Updated: <YYYY-MM-DD>
+
+auth: "Alice <alice@example.com>"
+shared: "Charlie <charlie@example.com>"
+```
+
+Rules:
+- **Only write if user explicitly confirmed.** Never write silently.
+- Format: simple YAML mapping of `module-name: "Name <email>"`.
+- If `ownership.yaml` already exists, read it first. Merge confirmed entries: update modules that were confirmed, preserve existing entries for modules not in the current scan.
+- Add a comment header with the date and a note about auto-detection.
+- If no owner was confirmed for any module, do NOT create `ownership.yaml`. Note in the report: "No owner assignments confirmed."
+
+Check before creating/updating:
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "EXISTS" || echo "NEW"
+```
+
+If `EXISTS`: merge mode -- preserve entries for modules not scanned, update entries for confirmed modules.
+If `NEW`: create with confirmed entries only.
+
+---
+
+## Step 9: Report Result
 
 ```
 OpenDesign discover complete.
@@ -371,6 +465,10 @@ Created:
 Updated:
   opendesign/index.yaml (modules section)
 
+Owner assignments:
+  Created/Updated: opendesign/ownership.yaml (<N> modules assigned)
+  Or: "No owner assignments confirmed -- run /opendesign:discover again to detect owners."
+
 Skipped (already existed):
   opendesign/modules/<module-name>.md
 
@@ -381,7 +479,8 @@ Next steps:
   1. Review each module file and fill in descriptions
   2. Assign REQ IDs by running /opendesign:prd
   3. Review module dependencies in opendesign/modules/<module-name>.md
-  4. Re-run /opendesign:discover to refresh after project structure changes
+  4. Review owner assignments in opendesign/ownership.yaml -- re-run /opendesign:discover to refresh
+  5. Re-run /opendesign:discover after project structure changes
 ```
 
 Also output the Chinese version of the next steps:
@@ -391,7 +490,8 @@ Also output the Chinese version of the next steps:
   1. 检查每个 modules/*.md 文件并补充描述
   2. 运行 /opendesign:prd 生成完整 REQ 文件和 PRD
   3. 检查模块依赖关系
-  4. 项目结构变化后可重新运行 /opendesign:discover
+  4. 检查 opendesign/ownership.yaml 确认模块负责人
+  5. 项目结构变化后可重新运行 /opendesign:discover
 ```
 
 ### Trellis Detection
@@ -425,8 +525,11 @@ These are the rules that ensure discover never fails silently:
 | index.yaml missing or corrupted | Stop, tell user to run `/opendesign:init` to repair |
 | All candidate modules already exist | Report: "All discovered modules already have files. Nothing to create." and skip file generation |
 | No `requirements/` directory (no REQ files yet) | Continue without REQ file associations; note that `/opendesign:prd` should be run |
+| `git log` returns no results (new project, no commits) | Note "No committers found" in owner candidates; skip owner detection for that module |
+| `ownership.yaml` already exists with user-edited entries | Read existing entries; only suggest changes for modules where git log shows different primary committer. Never silently overwrite user-edited owner entries. |
+| User declines all owner confirmations | Do not write/update `ownership.yaml`; note in report that no owners were assigned |
 
-The key principle: **always produce a report with reasoning, never silently fail, always let the user confirm before writing. Discover does NOT generate REQ files -- it reads `related_files` from them for module associations.**
+The key principle: **always produce a report with reasoning, never silently fail, always let the user confirm before writing. Discover does NOT generate REQ files -- it reads `related_files` from them for module associations. Owner detection is advisory -- never write to `ownership.yaml` without explicit user confirmation.**
 
 ---
 
@@ -440,3 +543,5 @@ After discover completes, the project's AI context rules are:
 4. Read `opendesign/prd.md` for product context and REQ overview.
 5. Cross-module work should check dependent modules' files.
 6. Module files are the bridge between high-level REQs (REQ files) and implementation details (code paths).
+7. Read `opendesign/ownership.yaml` to identify module owners for questions and code review.
+8. Cross-module work should notify the owners of affected modules listed in `ownership.yaml`.

@@ -27,6 +27,7 @@ Rules:
 - Output the draft for user review before finalizing -- let the user confirm or request changes.
 - Do not silently fail -- always produce a report with reasoning.
 - **Never dual-write full REQ content** to both `prd.md` and a REQ file. The REQ file is the single source of truth.
+- **Detect module owners** by checking `opendesign/ownership.yaml` and running `git log` on module code paths. Owner candidates are presented for user confirmation before writing. Never silently write owner info.
 
 ---
 
@@ -157,6 +158,35 @@ cat opendesign/context/current.json 2>/dev/null && echo "CONTEXT_EXISTS" || echo
 
 If `CONTEXT_EXISTS`, note the current `affected_requirements` and `must_read` -- these may need updating after PRD generation.
 
+### 2.6 Detect Module Owners (git log)
+
+Check if module owners are already assigned or can be auto-detected.
+
+```bash
+cat opendesign/ownership.yaml 2>/dev/null && echo "OWNERSHIP_EXISTS" || echo "OWNERSHIP_NEW"
+```
+
+If `OWNERSHIP_EXISTS`:
+- Read existing owner assignments.
+- For each module referenced by the REQs being generated/updated, note if an owner is already assigned.
+- If a module has no owner in `ownership.yaml`, attempt to detect via git log:
+
+```bash
+# For each module without an owner, check recent committers to its code paths
+# Get module paths from index.yaml
+git log --format='%an <%ae>' -- <module_path_glob> 2>/dev/null | sort | uniq -c | sort -rn | head -5
+```
+
+If `OWNERSHIP_NEW`:
+- For each module, run git log on its code paths (from `index.yaml`) to detect candidate owners.
+- Only present candidates; do NOT silently write.
+
+**Rules for owner detection in PRD**:
+- Owner detection during PRD is secondary to discover. If discover already set owners, just verify.
+- Present owner candidates alongside the PRD draft for user confirmation.
+- Never silently write `ownership.yaml`. User must explicitly confirm.
+- Format: `module-name: "Name <email>"`.
+
 ---
 
 ## Step 3: Detect Language
@@ -266,7 +296,13 @@ PRD summary view will include:
   - Out of Scope
   - Open Questions
 
+Module Owners (from git log / ownership.yaml):
+  auth: Alice <alice@example.com> (existing owner in ownership.yaml)
+  billing: Bob <bob@example.com> (detected from git log -- 15 commits) -- NEW
+  shared: Charlie <charlie@example.com> (existing owner)
+
 Confirm to generate? I will preserve all existing content and only add/update where needed.
+(Owner assignments will be suggested for confirmation before writing to opendesign/ownership.yaml.)
 ```
 
 Wait for user confirmation before writing.
@@ -367,7 +403,30 @@ Write the updated `opendesign/index.yaml`.
 
 ---
 
-## Step 10: Update context/current.json (if exists)
+## Step 10: Write ownership.yaml (if owner changes confirmed)
+
+If the user confirmed new or updated owner assignments from Step 6, write `opendesign/ownership.yaml`:
+
+```yaml
+# OpenDesign Module Ownership
+# Auto-detected from git log and confirmed by user.
+# Format: module-name: "Name <email>"
+# Updated: <YYYY-MM-DD>
+
+auth: "Alice <alice@example.com>"
+billing: "Bob <bob@example.com>"
+shared: "Charlie <charlie@example.com>"
+```
+
+Rules:
+- **Only write if user explicitly confirmed.** Never write silently.
+- If `ownership.yaml` exists, merge: update confirmed entries, preserve existing entries for unscanned modules.
+- Format: simple YAML mapping of `module-name: "Name <email>"`.
+- Include a comment header with the date and auto-detection note.
+
+---
+
+## Step 11: Update context/current.json (if exists)
 
 If `opendesign/context/current.json` exists:
 
@@ -384,7 +443,7 @@ Preserve all other keys.
 
 ---
 
-## Step 11: Report Result
+## Step 12: Report Result
 
 ```
 OpenDesign PRD complete.
@@ -399,6 +458,10 @@ Updated:
   opendesign/prd.md (summary view -- <N> REQs, <N> modules)
   opendesign/index.yaml (requirements section synced)
 
+Owner assignments:
+  Created/Updated: opendesign/ownership.yaml (<N> modules assigned)
+  Or: "No owner changes made."
+
 Context updated:
   opendesign/context/current.json (affected_requirements, must_read)
 
@@ -412,8 +475,9 @@ English next steps:
 Next steps:
   1. Review each opendesign/requirements/REQ-NNN-<slug>.md for accuracy
   2. Review opendesign/prd.md for completeness of the overview tables
-  3. Run /opendesign:review to validate the PRD for consistency and completeness
-  4. Assign REQs to modules by running /opendesign:discover again
+  3. Review opendesign/ownership.yaml for module owner assignments
+  4. Run /opendesign:review to validate the PRD for consistency and completeness
+  5. Assign REQs to modules by running /opendesign:discover again
 ```
 
 Chinese next steps:
@@ -422,8 +486,9 @@ Chinese next steps:
 下一步建议：
   1. 检查每个 opendesign/requirements/REQ-NNN-<slug>.md 文件
   2. 检查 opendesign/prd.md 概览表是否完整
-  3. 运行 /opendesign:review 验证 PRD 的一致性和完整性
-  4. 重新运行 /opendesign:discover 将 REQ 分配到模块
+  3. 检查 opendesign/ownership.yaml 确认模块负责人
+  4. 运行 /opendesign:review 验证 PRD 的一致性和完整性
+  5. 重新运行 /opendesign:discover 将 REQ 分配到模块
 ```
 
 ### Trellis Detection
@@ -455,8 +520,10 @@ If `TRELLIS_EXISTS`, append:
 | No `requirements/` directory | Create it; generate REQ files fresh from index.yaml |
 | REQ ID collision or gap | Report gap, do not silently reassign IDs |
 | Existing REQ file in unknown format | Preserve existing content, add missing sections, ask user to confirm changes |
+| `git log` returns no results (new project) | Note "No committers found" in owner candidates; skip owner detection |
+| User declines all owner confirmations | Do not write `ownership.yaml`; note in report |
 
-The key principle: **REQ files are canonical. prd.md is summary view. Always read before writing, preserve existing content, let the user confirm structural changes. Never dual-write full REQ content.**
+The key principle: **REQ files are canonical. prd.md is summary view. Always read before writing, preserve existing content, let the user confirm structural changes. Never dual-write full REQ content. Owner detection is advisory -- never write to `ownership.yaml` without explicit user confirmation.**
 
 ---
 
@@ -470,3 +537,4 @@ After PRD generation completes, when implementing requirements:
 4. Read `opendesign/modules/<module-name>.md` when working on a specific module.
 5. Refer to REQ IDs in commit messages and Trellis task descriptions.
 6. Use `opendesign/context/current.json` for AI context loading.
+7. Read `opendesign/ownership.yaml` to identify module owners for questions and code review.
