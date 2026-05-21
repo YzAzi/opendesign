@@ -268,3 +268,38 @@ Executed release preparation: verified all Claude Plugin + Codex adapter files, 
 ### Next Steps
 
 - None - task complete
+
+
+## Session 9: OpenDesign v0.2: 端到端验收
+
+**Date**: 2026-05-21
+**Task**: OpenDesign v0.2: 端到端验收
+**Branch**: `main`
+
+### Summary
+
+对 v0.2 全部 6 个命令 (discover/prd/review/advise/change/impact) 做 12 维度审计。24 文件 x 4 平台全量检查。结果: 11 PASS, 1 Minor bug (review 缺 Trellis 检测), 无 release-blocker。产出 validation-report.md, bug-list.md, release-blockers.md, next-iteration-recommendation.md。结论: v0.2 可发布。
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `15e742f` | (see git log) |
+| `5a2d1dc` | (see git log) |
+| `e77718c` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
