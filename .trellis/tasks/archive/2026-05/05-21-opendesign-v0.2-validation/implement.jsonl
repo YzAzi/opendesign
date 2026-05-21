@@ -1,0 +1,6 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": "docs/opendesign-prd.md", "reason": "全局 REQ 定义 — 验收基准"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Trellis 检测约定 — 验证 Point A/B/C/D"}
+{"file": ".trellis/tasks/archive/2026-05/05-20-opendesign-v0.2-discover-modules/prd.md", "reason": "discover 验收标准"}
+{"file": ".trellis/tasks/archive/2026-05/05-20-opendesign-v0.2-prd-review-advise/prd.md", "reason": "prd/review/advise 验收标准"}
+{"file": ".trellis/tasks/archive/2026-05/05-20-opendesign-v0.2-change-impact/prd.md", "reason": "change/impact 验收标准"}
