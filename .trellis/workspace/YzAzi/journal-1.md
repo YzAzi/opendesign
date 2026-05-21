@@ -369,3 +369,36 @@ Planned opendesign v0.3 priorities: P1 atomic REQ files (YAML frontmatter+MD) an
 ### Next Steps
 
 - None - task complete
+
+
+## Session 12: Implement v0.3 P1: atomic REQ files + change→impact linkage
+
+**Date**: 2026-05-21
+**Task**: Implement v0.3 P1: atomic REQ files + change→impact linkage
+**Branch**: `main`
+
+### Summary
+
+Implemented v0.3 P1 across 45 files, 5 platforms: REQ files at opendesign/requirements/REQ-NNN-<slug>.md with YAML frontmatter+MD as canonical source, prd.md as summary view, new migrate command, change auto-runs impact with --skip-impact flag. Net -1488 lines via dedup.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `2890169` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
