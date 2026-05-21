@@ -1,0 +1,4 @@
+{"file": "docs/opendesign-prd.md", "reason": "REQ-004 change + REQ-006 impact 定义"}
+{"file": ".claude-plugin/skills/opendesign-prd/SKILL.md", "reason": "参考 prd 的写操作模式 — change 也需要写文件"}
+{"file": ".codex/agents/opendesign-review.toml", "reason": "参考 review 的只读分析模式 — impact 类似"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Trellis 检测约定 — change 输出需触发 Point C"}
