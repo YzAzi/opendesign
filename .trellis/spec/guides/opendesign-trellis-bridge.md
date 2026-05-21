@@ -214,7 +214,7 @@ If no High or Medium risk impacts are found, do not fabricate task titles.
 
 ### 4.1 Format
 
-Trellis task `prd.md` may reference OpenDesign REQ IDs using the same format: `REQ-NNN` (three-digit, zero-padded). The ID must exactly match the `id` field in `opendesign/index.yaml` and the `### REQ-NNN` heading in `opendesign/prd.md`.
+Trellis task `prd.md` may reference OpenDesign REQ IDs using the same format: `REQ-NNN` (three-digit, zero-padded). The ID must exactly match the `id` field in `opendesign/index.yaml` and the `# REQ-NNN` heading in the canonical REQ file (`opendesign/requirements/REQ-NNN-<slug>.md`).
 
 ### 4.2 Placement
 
@@ -225,22 +225,22 @@ Reference REQ IDs in the Trellis task prd.md's requirements section:
 
 This task implements the following OpenDesign requirements:
 
-- **REQ-001**: User login flow -- see `opendesign/prd.md` for full acceptance criteria
-- **REQ-004**: Session token refresh -- see `opendesign/prd.md` for full acceptance criteria
+- **REQ-001**: User login flow -- see `opendesign/requirements/REQ-001-<slug>.md` for full acceptance criteria
+- **REQ-004**: Session token refresh -- see `opendesign/requirements/REQ-004-<slug>.md` for full acceptance criteria
 ```
 
-The Trellis prd.md includes the REQ ID and a short title or summary for readability, but does not duplicate the full requirement text. The authoritative definition remains in `opendesign/prd.md`. The Trellis prd.md focuses on implementation specifics (code paths, technical decisions, sequencing) rather than reproducing requirements.
+The Trellis prd.md includes the REQ ID and a short title or summary for readability, but does not duplicate the full requirement text. The authoritative definition remains in the REQ file (`opendesign/requirements/REQ-NNN-<slug>.md`). The Trellis prd.md focuses on implementation specifics (code paths, technical decisions, sequencing) rather than reproducing requirements.
 
 ### 4.3 Traceability Chain
 
 REQ IDs create a traceability chain across the two systems:
 
 ```
-OpenDesign REQ ID (prd.md heading)
+OpenDesign REQ ID (REQ file: opendesign/requirements/REQ-NNN-<slug>.md)
   → OpenDesign index.yaml (requirement -> module -> owner)
   → Trellis task prd.md (REQ reference -> implementation detail)
   → Code paths (commits reference task, task references REQ)
-  → Test paths (tests validate acceptance criteria from prd.md)
+  → Test paths (tests validate acceptance criteria from REQ file)
 ```
 
 This is a convention, not enforced by automation. The traceability is readable by both humans and AI scanning the repository.
@@ -264,7 +264,7 @@ In `.trellis/tasks/05-19-auth-login/prd.md`:
 ## Requirements
 
 - **REQ-001**: User login with email and password (P0, module: auth)
-  See `opendesign/prd.md` for acceptance criteria.
+  See `opendesign/requirements/REQ-001-user-login.md` for acceptance criteria.
 ```
 
 ---

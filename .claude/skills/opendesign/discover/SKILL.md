@@ -1,6 +1,6 @@
 ---
 name: discover
-description: "Project-local fallback for OpenDesign module discovery. Scans the file tree, identifies module boundaries, and generates opendesign/modules/<module-name>.md files when the plugin skill is unavailable."
+description: "Project-local fallback for OpenDesign module discovery. Scans the file tree, identifies module boundaries, and generates opendesign/modules/<module-name>.md files when the plugin skill is unavailable. Reads related_files from REQ files for module-code path associations."
 ---
 
 # OpenDesign Discover Fallback
@@ -28,6 +28,8 @@ Rules:
 - For non-standard project structures, mark uncertain modules with `⚠ Uncertain` and ask the user to confirm.
 - Module names must be kebab-case.
 - Do not silently fail -- always produce a report with reasoning.
+- **Discover does NOT generate REQ files.** REQ files are managed by `/opendesign:prd` and `/opendesign:change`.
+- **Discover reads `related_files` from REQ file frontmatter** to help build module-code path associations.
 
 ---
 
@@ -65,7 +67,23 @@ cat opendesign/index.yaml
 
 Record which modules already exist so you can avoid overwriting them.
 
-### 2.2 Detect Project Descriptor
+### 2.2 Read REQ Files for related_files
+
+```bash
+ls opendesign/requirements/ 2>/dev/null
+```
+
+For each REQ file found, read the frontmatter to extract `related_files`:
+
+```bash
+cat opendesign/requirements/REQ-NNN-<slug>.md
+```
+
+Extract the `related_files` field from the YAML frontmatter. These code paths can help associate REQs with modules by matching file paths to module directories. Use these associations when assigning REQ IDs to modules (Step 3).
+
+For example, if `REQ-001` has `related_files: [src/auth/login.ts, src/auth/session.ts]`, and an `auth` module covers `src/auth/**`, then REQ-001 should be assigned to the `auth` module.
+
+### 2.3 Detect Project Descriptor
 
 Determine what kind of project this is:
 
@@ -78,7 +96,7 @@ Read the first 40 lines of any descriptor file found. This reveals:
 - Monorepo workspaces (e.g., `package.json` `workspaces`, `Cargo.toml` `[workspace]` members)
 - Explicit package/module boundaries from the build tool
 
-### 2.3 Scan Top-Level Directory
+### 2.4 Scan Top-Level Directory
 
 ```bash
 ls -d */ 2>/dev/null
@@ -88,7 +106,7 @@ ls -d */ 2>/dev/null
 find . -maxdepth 2 -type d ! -path './.git/*' ! -path './node_modules/*' ! -path './.venv/*' ! -path './__pycache__/*' ! -path './target/*' ! -path './dist/*' ! -path './build/*' ! -path './.next/*' | sort
 ```
 
-### 2.4 Scan Source Roots
+### 2.5 Scan Source Roots
 
 Identify where source code lives:
 
@@ -101,7 +119,7 @@ done
 
 For each source root, list immediate subdirectories. These are candidate modules.
 
-### 2.5 Check for Monorepo Structure
+### 2.6 Check for Monorepo Structure
 
 Look for multi-package project signals:
 
@@ -119,7 +137,7 @@ test -f go.work && cat go.work 2>/dev/null
 find . -maxdepth 3 -name '__init__.py' ! -path './.venv/*' 2>/dev/null
 ```
 
-### 2.6 Look for Existing Documentation
+### 2.7 Look for Existing Documentation
 
 Check for docs that already describe the architecture:
 
@@ -166,12 +184,19 @@ For each candidate directory, decide whether it represents a module:
 
 ### Assigning REQ IDs
 
-If `opendesign/prd.md` already has `### REQ-NNN` headings, map each REQ to a module by:
-- The `Module` field in the PRD requirement header
+REQ IDs come from two sources:
+1. **REQ files in `opendesign/requirements/`** (the canonical source) -- read frontmatter for module and `related_files` fields.
+2. **`opendesign/index.yaml`** -- requirements list with module assignments.
+
+Map each REQ to a module by:
+- The `module` field in the REQ file frontmatter
+- The `related_files` field in the REQ file frontmatter (match file paths to module source directories)
 - The requirement's described domain (auth, billing, etc.)
 - The file paths referenced in acceptance criteria
 
-If `prd.md` has no REQ IDs yet (fresh init), set `requirements: []` for each module and note: "Run `/opendesign:prd` to populate requirements."
+If no REQ files or REQ entries exist yet (fresh init), set `requirements: []` for each module and note: "Run `/opendesign:prd` to populate requirements."
+
+**Discover does NOT generate REQ files.** REQ files are the domain of `/opendesign:prd` and `/opendesign:change`.
 
 ### Assigning Dependencies
 
@@ -195,17 +220,18 @@ Project type: <node/rust/go/python/unknown>
 Source roots: src, packages
 Confidence: <High|Medium|Low>
 
+REQ file associations found:
+  REQ-001 (module: auth, related_files: [src/auth/login.ts]) → auth module
+  REQ-002 (module: core, related_files: [src/shared/utils.ts]) → shared module
+
 Identified modules:
 
-  ✓ auth -- src/auth -- requirements: [] -- depends: [shared]
+  ✓ auth -- src/auth -- requirements: [REQ-001] -- depends: [shared]
     Signal: clear feature directory with auth-specific files
+    REQ association: related_files from REQ-001 match src/auth/
     Confidence: High
 
-  ✓ billing -- src/billing -- requirements: [] -- depends: [shared]
-    Signal: clear feature directory with billing-specific files
-    Confidence: High
-
-  ✓ shared -- src/shared -- requirements: [] -- depends: []
+  ✓ shared -- src/shared -- requirements: [REQ-002] -- depends: []
     Signal: imported by multiple feature modules
     Confidence: High
 
@@ -252,7 +278,9 @@ For each confirmed module, create `opendesign/modules/<module-name>.md`:
 <one-paragraph description of what this module does>
 
 ## Requirements
-<list of REQ-NNN that belong to this module, or "None yet -- run /opendesign:prd to populate">
+- REQ-NNN: <title> (<status>) -- see `opendesign/requirements/REQ-NNN-<slug>.md`
+- REQ-NNN: <title> (<status>) -- see `opendesign/requirements/REQ-NNN-<slug>.md`
+<or "None yet -- run /opendesign:prd to populate" if no REQs>
 
 ## Dependencies
 - <other-module>: <why this dependency exists>
@@ -265,7 +293,7 @@ For each confirmed module, create `opendesign/modules/<module-name>.md`:
 
 Rules for the template:
 - `## Description`: One paragraph, 2-4 sentences. Derive from the directory name, any README found, and the module's role in the project.
-- `## Requirements`: List REQ IDs with one-line summaries. If no REQs exist yet, put "None yet -- run `/opendesign:prd` to populate" as a placeholder.
+- `## Requirements`: List REQ IDs with one-line summaries and a link to the canonical REQ file. If no REQs exist yet, put "None yet -- run `/opendesign:prd` to populate" as a placeholder.
 - `## Dependencies`: List each module this module depends on, with a brief reason. If the module has no dependencies, list "None" or leave empty.
 - `## Files`: List 3-8 key files or subdirectories with their roles. Do not list every file -- only the most important ones.
 
@@ -313,7 +341,7 @@ Rules:
 - `description` is a one-line summary, under 120 characters.
 - `owners` is an empty list (can be filled in later from `ownership.yaml`).
 - `paths` lists glob patterns for the module's source code directories.
-- `requirements` lists REQ IDs. Use `[]` if none yet.
+- `requirements` lists REQ IDs. Use `[]` if none yet. Source REQ IDs from REQ file frontmatter and `index.yaml`.
 - `depends_on` lists module names. Use `[]` if none.
 
 If a module entry already exists in `index.yaml` and you are not overwriting the module file, do NOT modify the entry (preserve any user edits).
@@ -361,7 +389,7 @@ Also output the Chinese version of the next steps:
 ```
 下一步建议：
   1. 检查每个 modules/*.md 文件并补充描述
-  2. 运行 /opendesign:prd 生成完整 PRD
+  2. 运行 /opendesign:prd 生成完整 REQ 文件和 PRD
   3. 检查模块依赖关系
   4. 项目结构变化后可重新运行 /opendesign:discover
 ```
@@ -396,8 +424,9 @@ These are the rules that ensure discover never fails silently:
 | Mixed standard + uncertain modules | Output standard modules with `✓`, uncertain with `⚠`, let user confirm before writing |
 | index.yaml missing or corrupted | Stop, tell user to run `/opendesign:init` to repair |
 | All candidate modules already exist | Report: "All discovered modules already have files. Nothing to create." and skip file generation |
+| No `requirements/` directory (no REQ files yet) | Continue without REQ file associations; note that `/opendesign:prd` should be run |
 
-The key principle: **always produce a report with reasoning, never silently fail, always let the user confirm before writing**.
+The key principle: **always produce a report with reasoning, never silently fail, always let the user confirm before writing. Discover does NOT generate REQ files -- it reads `related_files` from them for module associations.**
 
 ---
 
@@ -407,6 +436,7 @@ After discover completes, the project's AI context rules are:
 
 1. Read `opendesign/index.yaml` first for the module topology.
 2. Read `opendesign/modules/<module-name>.md` when working on a specific module.
-3. Read `opendesign/prd.md` for full requirement text (after REQs are populated).
-4. Cross-module work should check dependent modules' files.
-5. Module files are the bridge between high-level REQs (prd.md) and implementation details (code paths).
+3. Read `opendesign/requirements/REQ-NNN-<slug>.md` for full requirement text (canonical source).
+4. Read `opendesign/prd.md` for product context and REQ overview.
+5. Cross-module work should check dependent modules' files.
+6. Module files are the bridge between high-level REQs (REQ files) and implementation details (code paths).

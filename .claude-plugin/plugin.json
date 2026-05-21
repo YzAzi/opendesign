@@ -1,6 +1,6 @@
 {
   "name": "opendesign",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "AI-assisted requirements management for Claude Code. Initialize and maintain a structured opendesign/ directory with context-aware loading so AI reads only what it needs.",
   "author": "OpenDesign",
   "homepage": "https://github.com/example/opendesign",
@@ -12,7 +12,8 @@
     "opendesign-review",
     "opendesign-advise",
     "opendesign-change",
-    "opendesign-impact"
+    "opendesign-impact",
+    "opendesign-migrate"
   ],
   "commands": [
     "opendesign/init",
@@ -21,6 +22,7 @@
     "opendesign/review",
     "opendesign/advise",
     "opendesign/change",
-    "opendesign/impact"
+    "opendesign/impact",
+    "opendesign/migrate"
   ]
 }

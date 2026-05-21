@@ -1,11 +1,11 @@
 ---
 name: impact
-description: "Project-local fallback for OpenDesign impact analysis. Reads index.yaml, modules/*.md, and change records to build a dependency graph, then identifies affected REQs, modules, and files. Produces a structured impact report with direct impacts, cascading impacts (L1-L5), and risk levels. Read-only -- never modifies files. Use when the plugin skill is unavailable."
+description: "Project-local fallback for OpenDesign impact analysis. Reads index.yaml, REQ files from opendesign/requirements/ (related_files and depends_on), modules/*.md, and change records to build a dependency graph, then identifies affected REQs, modules, and files. Produces a structured impact report with direct impacts, cascading impacts (L1-L5), and risk levels. Read-only -- never modifies files. Use when the plugin skill is unavailable."
 ---
 
 # OpenDesign Impact Fallback
 
-Analyze the impact scope of a requirement change or code change. Build a dependency graph from `index.yaml` and `modules/*.md`, then trace which REQs, modules, and files are affected -- both directly and through cascading dependencies. This is a read-only analysis command -- it never modifies files. This project-local fallback mirrors the plugin's `opendesign-impact` workflow.
+Analyze the impact scope of a requirement change or code change. Build a dependency graph from `index.yaml`, REQ file frontmatter (`depends_on`, `related_files`), and `modules/*.md`, then trace which REQs, modules, and files are affected -- both directly and through cascading dependencies. This is a read-only analysis command -- it never modifies files. This project-local fallback mirrors the plugin's `opendesign-impact` workflow.
 
 Input:
 
@@ -13,6 +13,7 @@ Input:
 User's change context (natural language, REQ ID, or code path)
 Plus existing documents:
   opendesign/index.yaml
+  opendesign/requirements/REQ-NNN-<slug>.md
   opendesign/modules/*.md
   opendesign/prd.md (if exists)
   opendesign/changes/<record>.md (if user references a specific change)
@@ -31,7 +32,8 @@ Structured impact report:
 
 Rules:
 - **Read-only**: never modify any file. Only produce a report.
-- Build the dependency graph from `index.yaml` module `depends_on` entries.
+- Build the dependency graph from `index.yaml` module `depends_on` entries AND REQ file frontmatter `depends_on` fields.
+- Read `related_files` from REQ file frontmatter for code path impact analysis.
 - Distinguish between direct impacts (L1, immediately affected) and cascading impacts (L2-L5, affected through dependency chains).
 - Assign a risk level (Low/Medium/High) to each impact path.
 - If the user does not specify a change context, analyze the most recent change record in `opendesign/changes/`.
@@ -107,21 +109,51 @@ cat opendesign/index.yaml
 ```
 
 Extract:
-- `modules` list with `depends_on` entries (this is the primary dependency data)
+- `modules` list with `depends_on` entries (this is the primary module dependency data)
 - `requirements` list (id, title, module, status, priority)
 - Module `paths` entries (code path glob patterns)
 
-### 3.2 Build Dependency Graph
+### 3.2 Read REQ Files for depends_on and related_files
 
-From the `modules` list and `depends_on` entries, construct a directed dependency graph:
+```bash
+ls opendesign/requirements/ 2>/dev/null
+```
 
+For each REQ file related to the change, read the YAML frontmatter:
+
+```bash
+cat opendesign/requirements/REQ-NNN-<slug>.md
+```
+
+Extract from YAML frontmatter:
+- `depends_on`: REQ IDs that this REQ depends on (used for REQ-level dependency analysis)
+- `related_files`: Code file paths or glob patterns related to this REQ (used for code path impact analysis)
+- `module`: The module this REQ belongs to
+- `status`, `priority`: For risk assessment
+
+These fields enrich the impact analysis beyond module-level dependencies:
+- `depends_on` reveals REQ-level dependency chains that may not be captured by module dependencies.
+- `related_files` pinpoints specific code paths affected, more precise than module `paths` glob patterns.
+
+### 3.3 Build Dependency Graph
+
+From TWO sources, construct a unified dependency graph:
+
+**Module-level dependencies** (from `index.yaml`):
 - Nodes = modules
 - Edges = `depends_on` relationships (module A depends_on module B means A -> B)
+- Source: `index.yaml` modules list
 
-Also build the reverse dependency map:
-- `dependents_of[module]` = list of modules that depend on this module (used for cascading impact analysis)
+**REQ-level dependencies** (from REQ file frontmatter):
+- Nodes = REQ IDs
+- Edges = `depends_on` relationships (REQ-001 depends_on REQ-002)
+- Source: REQ file YAML frontmatter
 
-### 3.3 Read Affected Module Files
+Also build the reverse dependency maps:
+- `dependents_of[module]` = list of modules that depend on this module
+- `req_dependents_of[req_id]` = list of REQs that depend on this REQ
+
+### 3.4 Read Affected Module Files
 
 For modules identified as potentially affected, read their module files:
 
@@ -134,16 +166,27 @@ Extract:
 - Dependencies (cross-reference with index.yaml)
 - Files list (key code paths)
 
-### 3.4 Read PRD (if exists)
+### 3.5 Read Affected REQ Files
+
+For REQs identified as potentially affected, read their full content:
+
+```bash
+cat opendesign/requirements/REQ-NNN-<slug>.md
+```
+
+Note:
+- Acceptance criteria
+- Status and priority (for risk assessment)
+- Module assignment
+- `related_files` (for code path impact)
+
+### 3.6 Read PRD (if exists)
 
 ```bash
 cat opendesign/prd.md 2>/dev/null && echo "PRD_EXISTS" || echo "PRD_MISSING"
 ```
 
-If `PRD_EXISTS`, read the REQ sections for the affected REQ IDs. Note:
-- Acceptance criteria
-- Status and priority
-- Module assignments
+If `PRD_EXISTS`, read for product context and REQ Overview table.
 
 ---
 
@@ -156,6 +199,8 @@ If `PRD_EXISTS`, read the REQ sections for the affected REQ IDs. Note:
   - REQ-XXX: <title> -- 模块：<module>
     影响原因：<why this REQ is directly affected>
     当前状态：<status>，优先级：<priority>
+    相关文件（from frontmatter）：<related_files>
+    依赖的 REQ（from frontmatter）：<depends_on>
   - REQ-YYY: <title> -- 模块：<module>
     ...
 ```
@@ -167,6 +212,7 @@ If `PRD_EXISTS`, read the REQ sections for the affected REQ IDs. Note:
   - <module-name>
     影响的 REQ：REQ-XXX, REQ-YYY
     代码路径：<paths from index.yaml>
+    相关文件（from REQ related_files）：<files>
     关键文件：<files from module file>
   - <module-name>
     ...
@@ -176,8 +222,8 @@ If `PRD_EXISTS`, read the REQ sections for the affected REQ IDs. Note:
 
 ```
 直接影响的代码路径：
-  - <path-pattern> -- 模块：<module>，REQ：REQ-XXX
-  - <path-pattern> -- 模块：<module>，REQ：REQ-YYY
+  - <path-pattern> -- 模块：<module>，REQ：REQ-XXX（from related_files）
+  - <path-pattern> -- 模块：<module>，REQ：REQ-YYY（from index.yaml paths）
 ```
 
 ---
@@ -195,6 +241,10 @@ For each directly affected module, trace the dependency graph to find cascading 
 2. **Downstream cascade** (dependencies of affected modules):
    - For each directly affected module M, examine M's `depends_on` list.
    - If M's dependency behavior changes, dependent modules of M may also be affected.
+
+3. **REQ-level cascade** (REQs that depend on affected REQs):
+   - For each directly affected REQ R, find all REQs that have R in their `depends_on` frontmatter field.
+   - These REQs may need to adapt if R's behavior changes.
 
 ### 5.2 Impact Radius Levels (L1-L5)
 
@@ -262,6 +312,7 @@ For each impact path, assign a risk level based on:
 | REQ priority | P3 | P2 | P0 or P1 |
 | Cross-module scope | Single module | 2-3 modules | 4+ modules |
 | New acceptance criteria | No AC changes | AC modified | New AC added |
+| REQ-level depends_on chain | No REQ deps | 1 REQ dep | 2+ REQ deps |
 
 Output risk summary:
 
@@ -269,7 +320,7 @@ Output risk summary:
 风险评估：
 
 High Risk:
-  - REQ-XXX（优先级 P0，状态 In-Progress，影响 3 个模块）
+  - REQ-XXX（优先级 P0，状态 In-Progress，影响 3 个模块，有 2 个 REQ 级依赖）
     缓解建议：先在 feature branch 验证，增加集成测试
 
 Medium Risk:
@@ -326,13 +377,13 @@ OpenDesign Impact Analysis Report
 | REQ-XXX | <title> | <module> | <status> | <P0-P3> | <description> |
 
 ### 受影响的模块
-| 模块 | 依赖数 | 被依赖数 | 代码路径 | 影响说明 |
-|------|--------|----------|----------|----------|
-| <module-name> | <N> | <N> | <paths> | <description> |
+| 模块 | 依赖数 | 被依赖数 | 代码路径 | 相关文件 (from REQ) | 影响说明 |
+|------|--------|----------|----------|---------------------|----------|
+| <module-name> | <N> | <N> | <paths> | <related_files> | <description> |
 
 ### 受影响的代码路径
-- `<path-pattern>` -- 模块：<module>，REQ：REQ-XXX
-- `<path-pattern>` -- 模块：<module>，REQ：REQ-YYY
+- `<path-pattern>` -- 模块：<module>，REQ：REQ-XXX（from REQ related_files）
+- `<path-pattern>` -- 模块：<module>，REQ：REQ-YYY（from index.yaml paths）
 
 ---
 
@@ -365,6 +416,13 @@ OpenDesign Impact Analysis Report
 
 （如果某层无影响，输出 "<level>：无影响。"）
 （如果整体无级联影响，输出 "无级联影响 -- 变更范围仅限于 L1。"）
+
+---
+
+## REQ 级依赖关系
+| 依赖方 REQ | 被依赖方 REQ | 关系来源 | 影响说明 |
+|-----------|-------------|----------|----------|
+| REQ-AAA | REQ-BBB | REQ file frontmatter depends_on | <description> |
 
 ---
 
@@ -443,14 +501,15 @@ If `suggested_tasks` in `opendesign/context/current.json` is non-empty, list tho
 |----------|----------|
 | No `opendesign/` directory | Stop, tell user to run `/opendesign:init` first |
 | `index.yaml` missing or corrupted | Stop, tell user to run `/opendesign:init` to repair; cannot analyze without dependency data |
-| `prd.md` missing | Continue analysis with modules and index only; note that REQ-level detail is limited |
-| No `modules/` directory | Continue with index.yaml dependency graph only; note that module-level file analysis is unavailable |
+| `prd.md` missing | Continue analysis with modules, REQ files, and index only; note that REQ-level detail is limited |
+| No `modules/` directory | Continue with index.yaml and REQ file data; note that module-level file analysis is unavailable |
+| No `requirements/` directory (no REQ files) | Continue with index.yaml dependency graph only; warn that REQ-level `depends_on` and `related_files` data is unavailable |
 | No `changes/` directory | Note that no change records exist; ask user to provide change context |
-| No `depends_on` data in index.yaml (all modules have empty dependency lists) | Warn that dependency graph is empty; only direct impacts (L1) can be analyzed; suggest running `/opendesign:discover` to populate dependencies |
+| No `depends_on` data in index.yaml (all modules have empty dependency lists) | Warn that module dependency graph is empty; rely on REQ file `depends_on` for REQ-level cascade; suggest running `/opendesign:discover` to populate dependencies |
 | Circular dependency detected in `depends_on` | Report the cycle explicitly; still trace impacts but flag the cycle as a data quality issue |
 | All modules have no dependents | Report "No cascading impacts (L2-L5) -- all modules are independent." |
 
-The key principle: **read-only, always explain the analysis chain, assign risk levels with reasoning, provide actionable suggestions**.
+The key principle: **read-only, always explain the analysis chain, assign risk levels with reasoning, provide actionable suggestions. Use REQ file frontmatter (`depends_on`, `related_files`) for richer dependency and code path analysis.**
 
 ---
 
@@ -463,3 +522,4 @@ After impact analysis:
 3. Communicate impact to module owners if `ownership.yaml` exists and lists owners.
 4. The impact report can inform Trellis task creation -- each suggested task maps to an impact path.
 5. Re-run `/opendesign:impact` after resolving impacts to verify the dependency graph is clean.
+6. REQ file frontmatter `depends_on` fields should be kept up to date to maintain accurate dependency graphs.
