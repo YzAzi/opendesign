@@ -1,0 +1,3 @@
+{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python3 .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": "docs/opendesign-prd.md", "reason": "全局 PRD — v0.2 全貌"}
+{"file": ".claude-plugin/plugin.json", "reason": "当前版本号 0.1.0"}
