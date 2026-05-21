@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Guide index for cross-cutting concerns"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "OpenDesign-Trellis bridge conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend spec index for v0.3 feature planning"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend spec index for v0.3 feature planning"}
