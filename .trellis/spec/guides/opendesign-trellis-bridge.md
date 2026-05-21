@@ -23,7 +23,7 @@ This document defines **conventions**, not automation. AI follows them voluntari
 
 AI detects `.trellis/` at three points in the OpenDesign workflow. These detection points are already implemented in the `opendesign-init` and `opendesign-context` skills/agents.
 
-**Point A: After `/opendesign:init` completes** (implemented in `opendesign-init` Step 2 / Step 7)
+**Point A: After `/opendesign:init` completes** (implemented in `opendesign-init`)
 
 ```bash
 test -d .trellis && echo "TRELLIS_EXISTS" || echo "NO_TRELLIS"
@@ -46,12 +46,19 @@ When `opendesign-context` completes its scope confirmation (Step 6), if `.trelli
 - If an active task exists, note it in the context summary.
 - If no active task, suggest creating one if the scope includes concrete implementation work.
 
-**Point C: After requirements change** (implemented in `opendesign-context` "After Development" section)
+**Point C: After requirements change** (triggered by `/opendesign:change`)
 
-After development that updates `opendesign/` files (new REQ, status change, module change), if `.trellis/` exists:
+After `/opendesign:change` writes a change record and updates `opendesign/` files (new REQ, status change, module change), if `.trellis/` exists:
 
 - Suggest the user may need to update their active Trellis task's context.
 - Remind them that `task.py add-context` can register new spec/research files in `implement.jsonl`.
+
+**Point D: After impact analysis** (triggered by `/opendesign:impact`)
+
+After `/opendesign:impact` produces an impact report, if `.trellis/` exists:
+
+- Suggest Trellis task titles for each affected module or REQ in the impact report.
+- If an active Trellis task exists and overlaps with an affected module, suggest `task.py add-context` to update the task's context.
 
 ### 1.2 When Only OpenDesign Exists
 
@@ -172,16 +179,34 @@ Create a task manually:
   python3 ./.trellis/scripts/task.py create "<your task title>"
 ```
 
-### 3.3 After requirements change
+### 3.3 After requirements change (from `/opendesign:change`)
 
-When `opendesign-context` completes its post-development update check and `.trellis/` exists:
+When `/opendesign:change` completes and `.trellis/` exists:
 
 ```
-(Optional) Requirements changed -- consider updating your Trellis task:
+(Optional) Requirements changed -- consider creating a Trellis task:
+  python3 ./.trellis/scripts/task.py create "<task title>"
+
+If a task is already active, update its context:
   python3 ./.trellis/scripts/task.py add-context <task-dir> implement "<file>" "<reason>"
 ```
 
-Only suggest this if the user has an active Trellis task. Do not nag about Trellis if no task is active.
+Only suggest updating context if the user has an active Trellis task. Do not nag about Trellis if no task is active.
+
+### 3.4 After impact analysis (from `/opendesign:impact`)
+
+When `/opendesign:impact` completes its impact report and `.trellis/` exists, append suggested Trellis task titles derived from the affected modules or REQs. Each affected module with High risk should generate a specific task suggestion:
+
+```
+Trellis detected. Suggested tasks from impact analysis:
+  - "Mitigate REQ-003 impact on auth module"
+  - "Update billing module for REQ-005 change"
+
+Create a task:
+  python3 ./.trellis/scripts/task.py create "<task title>"
+```
+
+If no High or Medium risk impacts are found, do not fabricate task titles.
 
 ---
 
