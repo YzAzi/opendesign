@@ -336,3 +336,36 @@ v0.2.0 发布文档收尾：plugin.json 版本号 0.1.0→0.2.0、skills/command
 ### Next Steps
 
 - None - task complete
+
+
+## Session 11: v0.3 priority planning
+
+**Date**: 2026-05-21
+**Task**: v0.3 priority planning
+**Branch**: `main`
+
+### Summary
+
+Planned opendesign v0.3 priorities: P1 atomic REQ files (YAML frontmatter+MD) and change→impact auto-linkage; P2 drift check minimal, marketplace install, owner auto-detect. Deferred multi-AI docs and CI/PR to v0.4.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a7bf276` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete

@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 10
+- **Total Sessions**: 11
 - **Last Active**: 2026-05-21
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~338 | Active |
+| `journal-1.md` | ~371 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 11 | 2026-05-21 | v0.3 priority planning | `a7bf276` | `main` |
 | 10 | 2026-05-21 | OpenDesign v0.2: release polish | `84ad86b` | `main` |
 | 9 | 2026-05-21 | OpenDesign v0.2: 端到端验收 | `15e742f`, `5a2d1dc`, `e77718c` | `main` |
 | 8 | 2026-05-21 | OpenDesign v0.2: change + impact commands | `15e742f` | `main` |
