@@ -435,3 +435,36 @@ Completed v0.3 P2 features: drift check mechanism, marketplace metadata extracti
 ### Next Steps
 
 - None - task complete
+
+
+## Session 14: v0.3 release readiness: verification + RELEASE.md
+
+**Date**: 2026-05-22
+**Task**: v0.3 release readiness: verification + RELEASE.md
+**Branch**: `main`
+
+### Summary
+
+Verified 8 v0.3 core capabilities across 3 platforms, checked plugin.json for placeholders (none found), compiled release-blockers/known-issues/v0.4-candidates lists, and wrote v0.3.0 release notes to RELEASE.md.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `dfa5ff3` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
