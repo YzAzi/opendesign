@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 12
-- **Last Active**: 2026-05-21
+- **Total Sessions**: 13
+- **Last Active**: 2026-05-22
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~404 | Active |
+| `journal-1.md` | ~437 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 13 | 2026-05-22 | P2 implementation: drift check, marketplace metadata, owner auto-detect | `ee77143` | `main` |
 | 12 | 2026-05-21 | Implement v0.3 P1: atomic REQ files + change→impact linkage | `2890169` | `main` |
 | 11 | 2026-05-21 | v0.3 priority planning | `a7bf276` | `main` |
 | 10 | 2026-05-21 | OpenDesign v0.2: release polish | `84ad86b` | `main` |
