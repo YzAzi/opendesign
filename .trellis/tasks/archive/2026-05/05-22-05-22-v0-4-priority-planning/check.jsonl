@@ -1,0 +1,3 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Thinking guides — verify scope completeness against thinking triggers"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Bridge conventions — verify import command aligns with existing plugin/skill/agent patterns"}
+{"file": ".trellis/tasks/archive/2026-05/05-21-v0.3-priority-planning/prd.md", "reason": "v0.3 decisions — verify v0.4 scope doesn't conflict with v0.3 Out of Scope"}
