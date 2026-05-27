@@ -534,3 +534,34 @@ Implemented 8-step import command (format check → extract → clarify → draf
 ### Next Steps
 
 - None - task complete
+
+
+## Session 17: v0.4 P1: /opendesign:import validation
+
+**Date**: 2026-05-27
+**Task**: v0.4 P1: /opendesign:import validation
+**Branch**: `main`
+
+### Summary
+
+End-to-end validation of /opendesign:import against v0.4 planning PRD. All 17 checkpoints pass (format support, import draft, canonical write, traceability fields, conflict handling, platform coverage). No bugs or release blockers. Output: validation-report.md, bug-list.md, release-blockers.md, next-step-recommendation.md.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+(No commits - planning session)
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete

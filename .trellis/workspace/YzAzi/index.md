@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 16
+- **Total Sessions**: 17
 - **Last Active**: 2026-05-27
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~536 | Active |
+| `journal-1.md` | ~567 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 17 | 2026-05-27 | v0.4 P1: /opendesign:import validation | - | `main` |
 | 16 | 2026-05-27 | v0.4 P1: /opendesign:import implementation | `56dfa78` | `main` |
 | 15 | 2026-05-27 | v0.4 priority planning + README + docs cleanup | `13895df` | `main` |
 | 14 | 2026-05-22 | v0.3 release readiness: verification + RELEASE.md | `dfa5ff3` | `main` |
