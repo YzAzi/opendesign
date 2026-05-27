@@ -30,6 +30,8 @@ Ensure `.codex/agents/opendesign-*.toml` and `.codex/hooks.json` exist in your p
 
 Three commands and your `opendesign/` directory is ready to commit.
 
+- **From an existing requirements document**: `import path/to/requirements.md` -- import REQs from `.txt`, `.md`, or `.markdown` files.
+
 ## Commands
 
 | Command | Purpose | Read-only |
@@ -43,6 +45,7 @@ Three commands and your `opendesign/` directory is ready to commit.
 | `/opendesign:impact` | Analyze the impact radius of a change | Yes |
 | `/opendesign:check` | AC coverage check (requirement-code drift) | Yes |
 | `/opendesign:migrate` | Migrate old embedded REQ chapters to individual files | No |
+| `/opendesign:import` | Import requirements from .txt/.md/.markdown files | No |
 
 ## Recommended Flow
 
@@ -51,6 +54,8 @@ init → discover → prd → review → advise → change → impact → check
 ```
 
 `/opendesign:change` auto-triggers impact analysis after confirmation. Use `--skip-impact` to opt out.
+
+`/opendesign:import` is a standalone entry point: provide a `.txt`, `.md`, or `.markdown` file and the AI extracts candidate REQs, clarifies ambiguities, and writes canonical REQ files after your confirmation. Unsupported formats (`.pdf`, `.docx`, `.pages`, images) are rejected with conversion guidance.
 
 ## Upgrading from v0.2
 

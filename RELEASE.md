@@ -159,13 +159,48 @@ migrate 是独立入口，仅在旧项目升级时使用。
 
 ---
 
-## 下一步计划
+## 当前状态 (2026-05-27)
 
-v0.4.0 计划方向：
+### v0.4 P1: /opendesign:import -- 已完成
 
-- **多 AI 工具适配（REQ-016）**：生成 Cursor rules、Copilot instructions 等适配文档，让 OpenDesign 在更多 AI 编程工具中可用。
-- **CI/PR 集成**：在 PR 中自动运行需求审查和漂移检测，作为 code review 的补充门禁。
-- **漂移检查增强**：从 AC 覆盖度扩展到状态一致性检查、change record ↔ git diff 对应检查，支持自动修复建议。
+`/opendesign:import` 命令已实现并通过 17/17 验收点：
+
+- 支持格式：`.txt`、`.md`、`.markdown`
+- 不支持格式：PDF、Word、OCR、图片（会自动提示转换方式）
+- 导入流程：读取文档 -> 提取候选 REQ -> 用户澄清 -> 生成 import draft -> 用户确认 -> 写入 canonical REQ 文件
+- 三平台同步：Claude Code plugin + fallback + Codex agent
+- 验收报告：17/17 PASS，0 bug，0 release blocker
+
+### 使用示例
+
+**导入 Markdown 需求文档：**
+
+```
+/opendesign:import docs/requirements.md
+```
+
+AI 将读取文档，提取候选需求，逐条询问不确定项，生成 import draft（`opendesign/imports/<date>/`），确认后写入 canonical REQ 文件。
+
+**不支持的格式：**
+
+```
+/opendesign:import specs/requirements.pdf
+```
+
+输出：
+> /opendesign:import 当前版本只支持 .txt、.md、.markdown。
+> 检测到文件：specs/requirements.pdf（格式：.pdf）
+>
+> 请先将 PDF、Word 或扫描件转换成 Markdown 或纯文本后再运行。
+
+### v0.4 后续计划
+
+| 优先级 | 功能 | 状态 |
+|--------|------|------|
+| P1 | `/opendesign:import` | 已完成（commit `56dfa78`） |
+| P1/P2 | CI/PR 检查 | v0.4/v0.4.1 候选 |
+| P2 | REQ-016 多 AI 工具适配文档 | 待实现 |
+| -- | 漂移检查增强 | 推迟 |
 
 ---
 
@@ -173,8 +208,8 @@ v0.4.0 计划方向：
 
 OpenDesign v0.3.0 分两个批次实现：
 
-- `2890169`：P1 — 原子需求文件（YAML frontmatter + Markdown body）+ change→impact 自动联动
-- `ee77143`：P2 — 需求漂移检查 + marketplace 元数据 + owner 自动识别
+- `2890169`：P1 -- 原子需求文件（YAML frontmatter + Markdown body）+ change->impact 自动联动
+- `ee77143`：P2 -- 需求漂移检查 + marketplace 元数据 + owner 自动识别
 
 ---
 
