@@ -16,7 +16,8 @@
     "opendesign-change",
     "opendesign-impact",
     "opendesign-migrate",
-    "opendesign-check"
+    "opendesign-check",
+    "opendesign-import"
   ],
   "commands": [
     "opendesign/init",
@@ -27,6 +28,7 @@
     "opendesign/change",
     "opendesign/impact",
     "opendesign/migrate",
-    "opendesign/check"
+    "opendesign/check",
+    "opendesign/import"
   ]
 }
