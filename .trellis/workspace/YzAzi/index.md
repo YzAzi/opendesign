@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 15
+- **Total Sessions**: 16
 - **Last Active**: 2026-05-27
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~503 | Active |
+| `journal-1.md` | ~536 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 16 | 2026-05-27 | v0.4 P1: /opendesign:import implementation | `56dfa78` | `main` |
 | 15 | 2026-05-27 | v0.4 priority planning + README + docs cleanup | `13895df` | `main` |
 | 14 | 2026-05-22 | v0.3 release readiness: verification + RELEASE.md | `dfa5ff3` | `main` |
 | 13 | 2026-05-22 | P2 implementation: drift check, marketplace metadata, owner auto-detect | `ee77143` | `main` |

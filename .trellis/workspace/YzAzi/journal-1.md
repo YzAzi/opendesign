@@ -501,3 +501,36 @@ Defined v0.4 scope with /opendesign:import as P1 (full 9-section spec), CI/PR as
 ### Next Steps
 
 - None - task complete
+
+
+## Session 16: v0.4 P1: /opendesign:import implementation
+
+**Date**: 2026-05-27
+**Task**: v0.4 P1: /opendesign:import implementation
+**Branch**: `main`
+
+### Summary
+
+Implemented 8-step import command (format check → extract → clarify → draft → confirm → write canonical → conflict handle) across 3 platforms: Claude Code plugin, fallback, and Codex agent. 5 new files + plugin.json update. Zero issues found in check.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `56dfa78` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
