@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 14
-- **Last Active**: 2026-05-22
+- **Total Sessions**: 15
+- **Last Active**: 2026-05-27
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~470 | Active |
+| `journal-1.md` | ~503 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 15 | 2026-05-27 | v0.4 priority planning + README + docs cleanup | `13895df` | `main` |
 | 14 | 2026-05-22 | v0.3 release readiness: verification + RELEASE.md | `dfa5ff3` | `main` |
 | 13 | 2026-05-22 | P2 implementation: drift check, marketplace metadata, owner auto-detect | `ee77143` | `main` |
 | 12 | 2026-05-21 | Implement v0.3 P1: atomic REQ files + change→impact linkage | `2890169` | `main` |

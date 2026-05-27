@@ -468,3 +468,36 @@ Verified 8 v0.3 core capabilities across 3 platforms, checked plugin.json for pl
 ### Next Steps
 
 - None - task complete
+
+
+## Session 15: v0.4 priority planning + README + docs cleanup
+
+**Date**: 2026-05-27
+**Task**: v0.4 priority planning + README + docs cleanup
+**Branch**: `main`
+
+### Summary
+
+Defined v0.4 scope with /opendesign:import as P1 (full 9-section spec), CI/PR as P1/P2, REQ-016 as P2. Added README.md and removed dev-only docs/opendesign-prd.md from git tracking.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `13895df` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
