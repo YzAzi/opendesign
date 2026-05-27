@@ -565,3 +565,36 @@ End-to-end validation of /opendesign:import against v0.4 planning PRD. All 17 ch
 ### Next Steps
 
 - None - task complete
+
+
+## Session 18: v0.4 release docs: RELEASE.md + README update
+
+**Date**: 2026-05-27
+**Task**: v0.4 release docs: RELEASE.md + README update
+**Branch**: `main`
+
+### Summary
+
+Updated RELEASE.md with v0.4 P1 /opendesign:import completion status (17/17 PASS), usage examples, format support/restrictions, and updated future plans table. Updated README.md with import command in table, quick start, and recommended flow.
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `94e1134` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
