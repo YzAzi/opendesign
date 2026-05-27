@@ -1,0 +1,5 @@
+{"file": ".trellis/tasks/archive/2026-05/05-22-05-22-v0-4-priority-planning/prd.md", "reason": "v0.4 planning PRD — authoritative spec for what to document"}
+{"file": ".trellis/tasks/archive/2026-05/05-27-05-27-v0-4-import-validation/validation-report.md", "reason": "Validation report — 17/17 PASS evidence to cite in release docs"}
+{"file": "RELEASE.md", "reason": "Current release notes — update with v0.4 P1 completion"}
+{"file": "README.md", "reason": "Current README — update command list and usage examples"}
+{"file": ".claude-plugin/plugin.json", "reason": "Plugin manifest — verify command names for docs"}
