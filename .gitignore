@@ -1,1 +1,24 @@
 docs/opendesign-prd.md
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Local Trellis runtime / identity
+.trellis/.developer
+.trellis/.current-task
+.trellis/.runtime/
+.trellis/.ralph-state.json
+.trellis/.agents/
+.trellis/.agent-log
+.trellis/.session-id
+.trellis/.template-hashes.json
+
+# Local Trellis task state and history
+.trellis/tasks/
+
+# Optional local planning artifacts
+.trellis/workspace/

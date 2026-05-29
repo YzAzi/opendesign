@@ -1,6 +1,6 @@
 name = "opendesign-check"
 description = "Check requirement-code drift by analyzing acceptance criteria coverage. Reads all non-Deprecated REQ files, extracts AC and related_files, then scans referenced code paths to assess implementation status. Outputs per-REQ+AC coverage report with covered/partial/missing/needs-confirmation status. Read-only -- never modifies files."
-sandbox_mode = "workspace-read"
+sandbox_mode = "read-only"
 
 developer_instructions = """
 # OpenDesign Check Agent

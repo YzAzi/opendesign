@@ -144,7 +144,7 @@ Full requirement details are in `opendesign/requirements/REQ-001-<slug>.md`.
 ## Step 6: Create `opendesign/index.yaml` When Missing
 
 ```yaml
-version: "0.3.0"
+version: "0.4.0"
 updated: "<YYYY-MM-DD>"
 modules: []
 requirements: []
@@ -156,7 +156,7 @@ Populate with known modules and requirements if available.
 
 ```json
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "owner": "<inferred-owner>",
   "active_change": null,
   "affected_requirements": [],

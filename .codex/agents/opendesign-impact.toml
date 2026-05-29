@@ -1,6 +1,6 @@
 name = "opendesign-impact"
 description = "Analyze the impact scope of a requirement or code change. Reads index.yaml, REQ files from opendesign/requirements/ (related_files and depends_on), modules/*.md, and change records to build a dependency graph. Produces a structured impact report with direct impacts (L1), cascading impacts (L2-L5), and risk levels. Read-only -- never modifies files."
-sandbox_mode = "workspace-read"
+sandbox_mode = "read-only"
 
 developer_instructions = """
 # OpenDesign Impact Agent

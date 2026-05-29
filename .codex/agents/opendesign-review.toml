@@ -1,6 +1,6 @@
 name = "opendesign-review"
 description = "Review existing requirement documents (opendesign/requirements/REQ-NNN-<slug>.md files, prd.md, modules/*.md, index.yaml) for quality, consistency, and completeness. Produces a structured issue report with severity levels. Read-only -- never modifies files."
-sandbox_mode = "workspace-read"
+sandbox_mode = "read-only"
 
 developer_instructions = """
 # OpenDesign Review Agent

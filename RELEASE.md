@@ -1,3 +1,117 @@
+# OpenDesign v0.4.0 Release
+
+**Release date**: 2026-05-29
+
+v0.4 adds `/opendesign:import` -- import requirements from external documents (.txt, .md, .markdown) into the canonical REQ file structure. It also consolidates documentation, hardens the three-platform adapter layer, and improves the developer experience for downstream repos.
+
+---
+
+## Version Highlights
+
+### `/opendesign:import` -- import external requirement documents
+
+New command that imports REQs from `.txt`, `.md`, and `.markdown` files:
+
+- Reads source documents, extracts candidate requirements, and writes canonical REQ files to `opendesign/requirements/` with YAML frontmatter.
+- Interactive clarification workflow: AI flags ambiguous or under-specified items and asks the user before writing.
+- Import draft stage (`opendesign/imports/<date>/`) lets users review extracted REQs before committing to canonical files.
+- Source traceability: each imported REQ records `source_document`, `source_locator`, `confidence`, and `needs_confirmation` in its frontmatter.
+- Unsupported formats (.pdf, .docx, .pages, images) are rejected with conversion guidance.
+- 17/17 acceptance criteria passed in validation (commit `56dfa78`).
+- Three-platform parity: Claude Code plugin, fallback path, and Codex agent.
+
+### Documentation consolidation
+
+- **README.md**: added `@opendesign-context` to Quick Start, complete command list with Read-only column, directory structure diagram with `context/current.json`, "Publish to GitHub" section listing which files to keep in Git versus which to gitignore, and "Use With Codex" walkthrough with clone/trust/hooks setup.
+- **AGENTS.md**: now lists all 11 OpenDesign agents (init, context, discover, prd, review, advise, change, impact, migrate, check, import) with one-line descriptions.
+- **RELEASE.md**: restructured with v0.4.0 as the current release; v0.3.0 and v0.2.0 preserved as historical notes.
+
+### Adapter hardening
+
+- **Codex sandbox_mode audit**: four read-only agents (advise, check, impact, review) changed from the legacy `workspace-read` to `read-only` for clarity and future-proofing.
+- **Codex multi_agent_v2 timeout**: added `default_wait_timeout_ms = 480000` alongside the existing `min_wait_timeout_ms` so the project config stays valid even when the user's global default is still Codex's short built-in timeout.
+- **Session-start hook**: `_find_project_root()` now walks up the directory tree looking for `opendesign/` or `.git/`, handling environments where Codex launches the hook from a subdirectory.
+- **plugin.json**: bumped to `0.4.0`, added `opendesign-import` skill and `opendesign/import` command.
+
+### .gitignore hardening
+
+New entries for Python caches (`__pycache__/`, `*.py[cod]`), Claude local settings, and Trellis runtime/identity/task files, aligning with the "Publish to GitHub" guidance in README.md.
+
+---
+
+## Command List
+
+| Command | Purpose | Read-only | Change |
+|---------|---------|-----------|--------|
+| `/opendesign:init` | Initialize the `opendesign/` directory structure | No | -- |
+| `/opendesign:discover` | Scan the project, identify modules, detect owners | No | -- |
+| `/opendesign:prd` | Generate REQ files and summary PRD | No | -- |
+| `/opendesign:review` | Review requirements for quality and consistency | Yes | -- |
+| `/opendesign:advise` | Evaluate proposed changes before committing | Yes | -- |
+| `/opendesign:change` | Record a change and auto-run impact analysis | No | -- |
+| `/opendesign:impact` | Analyze the impact radius of a change | Yes | -- |
+| `/opendesign:check` | AC coverage check (requirement-code drift) | Yes | -- |
+| `/opendesign:migrate` | Migrate old embedded REQ chapters to individual files | No | -- |
+| `/opendesign:import` | Import requirements from .txt/.md/.markdown files | No | **v0.4 new** |
+| `opendesign-context` | Load scoped requirements context (skill trigger) | Yes | -- |
+
+Quick reference:
+
+- **New project**: init, discover, prd
+- **Import existing requirements**: import path/to/doc.md
+- **Check existing requirements**: review
+- **Propose a change**: advise
+- **Record and analyze a change**: change (auto-triggers impact)
+- **Verify after development**: check
+- **Before coding**: context (load only must_read REQs)
+
+---
+
+## Recommended Flow
+
+```
+init → discover → prd → @opendesign-context → review → advise → change → impact → check
+```
+
+`/opendesign:change` auto-triggers impact analysis after confirmation. Use `--skip-impact` to opt out.
+
+`/opendesign:import` is a standalone entry point -- provide a document path and the AI handles extraction through confirmation.
+
+---
+
+## Known Limitations
+
+The following are not in v0.4.0:
+
+- **CI/PR check (REQ-014)**: no automated requirement review or drift check in CI pipelines or PR workflows yet. Depends on impact and check maturing in interactive use first.
+- **Multi-AI adapter docs (REQ-016)**: Cursor rules, Copilot instructions, and other AI tool adapters are not yet generated.
+- **Drift check automation**: `/opendesign:check` is read-only (coverage report). Automatic code repair, CI gating, and REQ status consistency checks are deferred.
+- **REQ-level owner**: owner detection is module-level. The `owner_override` field in REQ frontmatter is reserved but not auto-populated.
+- **Marketplace review**: plugin.json is complete, but marketplace approval is not a v0.4 release prerequisite.
+
+---
+
+## Future Plans
+
+| Priority | Feature | Status |
+|----------|---------|--------|
+| P1 | `/opendesign:import` | Done (v0.4.0) |
+| P1/P2 | CI/PR check | v0.4.1 / v0.5 candidate |
+| P2 | REQ-016 multi-AI adapter docs | Planned |
+| -- | Drift check enhancement | Deferred |
+
+---
+
+## Acknowledgments
+
+OpenDesign v0.4.0 was implemented across several commits:
+
+- `56dfa78` and surrounding commits: `/opendesign:import` command, 17/17 ACs
+- `5e2fd26`: journal and archive for v0.4 release preparation
+- `431284b`: journal for import validation
+
+---
+
 # OpenDesign v0.3.0 发布
 
 **发布时间**: 2026-05-22
@@ -156,53 +270,6 @@ migrate 是独立入口，仅在旧项目升级时使用。
 - **漂移检查自动化修复**：`/opendesign:check` 仅输出覆盖度报告，不自动修复代码，不做 CI gate，不检查 REQ 状态一致性。
 - **REQ 级 owner**：owner 识别为模块级粒度。REQ frontmatter schema 中预留了 `owner_override` 字段，但尚无自动填充逻辑。
 - **marketplace 审核**：plugin.json 已完善，但 marketplace 审核通过不作为 v0.3 发布前置条件。
-
----
-
-## 当前状态 (2026-05-27)
-
-### v0.4 P1: /opendesign:import -- 已完成
-
-`/opendesign:import` 命令已实现并通过 17/17 验收点：
-
-- 支持格式：`.txt`、`.md`、`.markdown`
-- 不支持格式：PDF、Word、OCR、图片（会自动提示转换方式）
-- 导入流程：读取文档 -> 提取候选 REQ -> 用户澄清 -> 生成 import draft -> 用户确认 -> 写入 canonical REQ 文件
-- 三平台同步：Claude Code plugin + fallback + Codex agent
-- 验收报告：17/17 PASS，0 bug，0 release blocker
-
-### 使用示例
-
-**导入 Markdown 需求文档：**
-
-```
-/opendesign:import docs/requirements.md
-```
-
-AI 将读取文档，提取候选需求，逐条询问不确定项，生成 import draft（`opendesign/imports/<date>/`），确认后写入 canonical REQ 文件。
-
-**不支持的格式：**
-
-```
-/opendesign:import specs/requirements.pdf
-```
-
-输出：
-> /opendesign:import 当前版本只支持 .txt、.md、.markdown。
-> 检测到文件：specs/requirements.pdf（格式：.pdf）
->
-> 请先将 PDF、Word 或扫描件转换成 Markdown 或纯文本后再运行。
-
-### v0.4 后续计划
-
-| 优先级 | 功能 | 状态 |
-|--------|------|------|
-| P1 | `/opendesign:import` | 已完成（commit `56dfa78`） |
-| P1/P2 | CI/PR 检查 | v0.4/v0.4.1 候选 |
-| P2 | REQ-016 多 AI 工具适配文档 | 待实现 |
-| -- | 漂移检查增强 | 推迟 |
-
----
 
 ## 致谢
 

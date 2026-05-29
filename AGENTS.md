@@ -41,6 +41,15 @@ OpenDesign is a requirements context layer for AI coding assistants. It creates 
 
 - `.codex/agents/opendesign-init.toml` — Initializes the `opendesign/` directory with the three MVP files.
 - `.codex/agents/opendesign-context.toml` — Loads scoped requirements context before development.
+- `.codex/agents/opendesign-discover.toml` — Scans the project tree and proposes module boundaries plus owner candidates.
+- `.codex/agents/opendesign-prd.toml` — Generates or updates canonical REQ files and the PRD summary view.
+- `.codex/agents/opendesign-review.toml` — Audits requirement quality, consistency, and completeness.
+- `.codex/agents/opendesign-advise.toml` — Evaluates proposed requirement changes before writing.
+- `.codex/agents/opendesign-change.toml` — Records requirement changes and updates affected OpenDesign files.
+- `.codex/agents/opendesign-impact.toml` — Analyzes direct and cascading impact for a change.
+- `.codex/agents/opendesign-migrate.toml` — Migrates old embedded REQ chapters to standalone REQ files.
+- `.codex/agents/opendesign-check.toml` — Checks acceptance-criteria coverage against the codebase.
+- `.codex/agents/opendesign-import.toml` — Imports requirements from `.txt` / `.md` / `.markdown` source documents.
 
 Managed by OpenDesign. Edits outside this block are preserved; edits inside may be overwritten by a future OpenDesign update.
 

@@ -20,9 +20,16 @@ def _find_project_root(hook_input: dict) -> Path:
     """Resolve the project root from the hook input payload."""
     try:
         cwd_str = hook_input.get("cwd") or os.getcwd()
-        return Path(cwd_str).resolve()
+        current = Path(cwd_str).resolve()
     except Exception:
-        return Path.cwd().resolve()
+        current = Path.cwd().resolve()
+
+    while current != current.parent:
+        if (current / "opendesign").is_dir() or (current / ".git").exists():
+            return current
+        current = current.parent
+
+    return Path(cwd_str).resolve() if "cwd_str" in locals() else Path.cwd().resolve()
 
 
 def _check_opendesign_exists(project_root: Path) -> bool:

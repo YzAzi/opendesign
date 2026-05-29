@@ -1,3 +1,0 @@
-{"file": "docs/opendesign-prd.md", "reason": "验证 change/impact 行为符合 REQ 定义"}
-{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "验证 Point C 检测（changes/ 写入后触发）"}
-{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "验证 changes/modules/prd.md/index.yaml 跨文件一致性"}

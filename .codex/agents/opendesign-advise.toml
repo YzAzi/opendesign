@@ -1,6 +1,6 @@
 name = "opendesign-advise"
 description = "Evaluate a proposed requirement change idea for feasibility and impact. Reads REQ files from opendesign/requirements/, prd.md, modules/*.md, and index.yaml. Produces a structured assessment report with Feasibility, Impact Scope, Recommended Approach, Alternatives, and Risks. Read-only -- never modifies files."
-sandbox_mode = "workspace-read"
+sandbox_mode = "read-only"
 
 developer_instructions = """
 # OpenDesign Advise Agent

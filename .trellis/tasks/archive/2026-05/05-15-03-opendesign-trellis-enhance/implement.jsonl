@@ -1,6 +1,0 @@
-{"file": ".trellis/tasks/05-15-00-product-discovery/prd.md", "reason": "父任务PRD — Step 4 Trellis可选增强范围、ADR-4 Trellis定位"}
-{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec — 规则5 Trellis检测与桥接，要定义的约定源头"}
-{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-schema.md", "reason": "Core Spec — context/current.json schema，桥接映射的源格式"}
-{"file": ".trellis/spec/backend/index.md", "reason": "Trellis脚本/后端规范索引"}
-{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Trellis质量规范"}
-{"file": ".trellis/spec/frontend/index.md", "reason": "前端规范 — Skill/Agent中Trellis检测行为的规范参考"}

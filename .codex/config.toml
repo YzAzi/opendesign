@@ -29,7 +29,11 @@ project_doc_fallback_filenames = ["AGENTS.md"]
 # - min_wait_timeout_ms: 480000 ms = 8 min. Codex default is 10 s, too
 #   short for Trellis subagents that routinely take 2-10 min. Hard
 #   ceiling is 3,600,000 (1 h).
+# - default_wait_timeout_ms: keep it aligned with the minimum so merged
+#   user/project config remains valid even when the user's global default
+#   is still Codex's short built-in timeout.
 [features.multi_agent_v2]
 enabled = true
 max_concurrent_threads_per_session = 6
+default_wait_timeout_ms = 480000
 min_wait_timeout_ms = 480000
