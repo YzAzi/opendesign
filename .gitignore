@@ -18,7 +18,7 @@ __pycache__/
 .trellis/.template-hashes.json
 
 # Local Trellis task state and history
-.trellis/tasks/
+.trellis/tasks/*
 !.trellis/tasks/archive/
 
 # Optional local planning artifacts

@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Guide index — verify release doc completeness against thinking triggers"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Bridge conventions — verify plugin + fallback alignment"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend spec — verify backend code conventions adhered"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend spec — verify frontend code conventions adhered"}

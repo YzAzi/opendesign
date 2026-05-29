@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/guides/index.md", "reason": "Guide index"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Backend quality"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Frontend quality"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer verification"}

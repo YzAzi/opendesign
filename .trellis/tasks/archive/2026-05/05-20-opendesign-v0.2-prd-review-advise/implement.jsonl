@@ -1,0 +1,4 @@
+{"file": "docs/opendesign-prd.md", "reason": "REQ-014 review + REQ-015 advise 定义，完整产品愿景"}
+{"file": ".claude-plugin/skills/opendesign-discover/SKILL.md", "reason": "PR1 的 discover skill — prd 命令需集成其 modules/ 输出"}
+{"file": ".codex/agents/opendesign-discover.toml", "reason": "PR1 的 discover agent — 参考格式和模块集成"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Trellis 检测约定 — 所有命令末尾的 Trellis 提示"}

@@ -1,0 +1,4 @@
+{"file": "docs/opendesign-prd.md", "reason": "REQ-002 discover 定义 + 完整产品愿景参考"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Trellis 检测约定 — discover 输出需兼容桥接检测点"}
+{"file": ".claude-plugin/skills/opendesign-init/SKILL.md", "reason": "参考 init skill 的格式、Step 结构、no-overwrite 模式"}
+{"file": ".codex/agents/opendesign-init.toml", "reason": "参考 init agent 的 TOML 格式、sandbox 设置、agent 配置"}

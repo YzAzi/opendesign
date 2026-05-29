@@ -1,0 +1,3 @@
+{"file": "docs/opendesign-prd.md", "reason": "验证命令行为是否符合 REQ 定义"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "验证 Trellis 检测点和桥接约定是否正确实现"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "验证跨文件协同 — prd.md/modules/index.yaml 一致性"}

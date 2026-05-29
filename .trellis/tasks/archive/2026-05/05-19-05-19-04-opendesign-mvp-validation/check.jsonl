@@ -1,0 +1,3 @@
+{"file": ".trellis/tasks/05-15-00-product-discovery/prd.md", "reason": "父任务AC — 全链路验收标准"}
+{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec规则 — 验证must_read隔离行为"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Bridge约定 — 验证Trellis检测提示"}

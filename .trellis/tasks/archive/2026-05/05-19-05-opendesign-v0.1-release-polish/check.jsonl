@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/bug-list.md", "reason": "验证所有4个bug已修复"}
+{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/validation-report.md", "reason": "验证5.3-5.6从FAIL→PASS"}
+{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "验证修复与bridge约定一致"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "验证代码修改不违反安全规则"}
