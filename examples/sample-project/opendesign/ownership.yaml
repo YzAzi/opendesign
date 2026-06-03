@@ -1,0 +1,5 @@
+# OpenDesign module ownership.
+# GitHub handles listed here are mentioned in PR drift-report comments.
+auth:
+  github:
+    - "@octocat"

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/YzAzi/opendesign/schemas/context-current.schema.json",
+  "title": "OpenDesign Current Context Manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "must_read",
+    "may_need",
+    "do_not_read_by_default"
+  ],
+  "properties": {
+    "owner": {
+      "type": ["string", "null"]
+    },
+    "task": {
+      "type": ["string", "null"]
+    },
+    "active_change": {
+      "type": ["string", "null"]
+    },
+    "affected_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[0-9]{3}$"
+      }
+    },
+    "affected_modules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "must_read": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "may_need": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "do_not_read_by_default": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "suggested_tasks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

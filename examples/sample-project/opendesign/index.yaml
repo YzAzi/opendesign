@@ -1,0 +1,19 @@
+updated: 2026-06-03
+modules:
+  auth:
+    owners:
+      - product@example.com
+    files:
+      - opendesign/modules/auth.md
+    requirements:
+      - REQ-001
+    code_paths:
+      - src/auth/**
+      - tests/auth/**
+requirements:
+  - id: REQ-001
+    title: Email login
+    status: Confirmed
+    priority: P1
+    module: auth
+    file: opendesign/requirements/REQ-001-email-login.md

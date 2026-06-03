@@ -1,16 +1,48 @@
 # OpenDesign
 
-AI-assisted requirements management for Claude Code. Initialize and maintain a structured `opendesign/` directory with context-aware loading so AI reads only what it needs.
+[中文 README](README.zh-CN.md)
 
-> OpenDesign keeps changing product requirements and AI coding agents in sync.
+Requirement drift detection and scoped context control for AI coding agents.
+
+OpenDesign keeps product requirements, code, tests, and AI coding agents in sync as the product changes. It creates a structured `opendesign/` directory in your repository, tracks requirements as stable REQ files, records changes, analyzes impact, and loads only the context an AI agent needs for the current task.
+
+OpenDesign is not a visual design tool, a Jira replacement, or a one-shot PRD generator. It is a requirements control layer for teams building software with Claude Code, Codex, Trellis, and other AI-assisted development workflows.
+
+## Why OpenDesign
+
+AI coding agents work better when product intent is explicit, versioned, and scoped. OpenDesign focuses on the failure modes that show up after the first AI-generated implementation:
+
+- Requirements live in chat history instead of Git.
+- A product change lands, but the agent misses the affected code, tests, or owner.
+- The agent reads too much context and follows stale or unrelated requirements.
+- Acceptance criteria exist, but no one checks whether the implementation still matches them.
+
+OpenDesign turns requirements into repository-native artifacts:
+
+- `REQ-NNN` files are the canonical source for individual requirements.
+- `changes/` records product changes and impact analysis.
+- `index.yaml` maps requirements to modules, owners, code paths, and tests.
+- `context/current.json` tells AI agents what to read, what may be relevant, and what to skip.
+- `/opendesign:check` reports requirement-code drift against acceptance criteria.
+- `scripts/opendesign_check.py` can run the same validation and drift report locally or in CI.
 
 ## Install
 
-**Claude Code (recommended):**
+**Claude Code marketplace install:**
 
 ```
 /plugin install opendesign
 ```
+
+This only works after the plugin is published to a marketplace. If `opendesign` is not listed there yet, use a local plugin directory instead.
+
+**Claude Code local plugin directory:**
+
+```bash
+claude --plugin-dir ./.claude-plugin
+```
+
+Run this from the repository root, or point `--plugin-dir` at a copied `.claude-plugin/` directory in another project.
 
 **Without the plugin (fallback):**
 
@@ -22,6 +54,8 @@ Copy `.codex/agents/opendesign-*.toml`, `.codex/hooks.json`, and the full `.code
 
 ## Quick Start
 
+For a new project:
+
 ```
 /opendesign:init
 /opendesign:discover
@@ -31,7 +65,26 @@ Copy `.codex/agents/opendesign-*.toml`, `.codex/hooks.json`, and the full `.code
 
 Three commands initialize the requirements workspace. Before coding, run `@opendesign-context` to load only the in-scope REQs for the current task.
 
-- **From an existing requirements document**: `/opendesign:import path/to/requirements.md` -- import REQs from `.txt`, `.md`, or `.markdown` files.
+For the fastest value check, use an existing requirements document:
+
+```
+/opendesign:init
+/opendesign:import docs/requirements.md
+/opendesign:change "Change one requirement that should affect code and tests"
+/opendesign:check
+```
+
+This path shows the core loop: import requirements, record a change, analyze impact, and check whether implementation still satisfies the latest acceptance criteria.
+
+## Positioning
+
+OpenDesign is closest to a requirements governance layer for AI coding agents.
+
+| Category | What it does | OpenDesign difference |
+|----------|--------------|-----------------------|
+| Spec-driven development tools | Turn specs into plans, tasks, and implementation guidance | OpenDesign focuses on long-lived requirement files, change impact, scoped context, and drift checks after specs start changing |
+| Product/project management tools | Track roadmap, issues, ownership, and delivery state | OpenDesign keeps requirements inside Git and makes them directly consumable by coding agents |
+| AI coding assistants | Generate, edit, and review code | OpenDesign gives those assistants a smaller, current, requirement-aware context surface |
 
 ## Commands
 
@@ -59,6 +112,24 @@ init → discover → prd → @opendesign-context → review → advise → chan
 `/opendesign:change` auto-triggers impact analysis after confirmation. Use `--skip-impact` to opt out.
 
 `/opendesign:import` is a standalone entry point: provide a `.txt`, `.md`, or `.markdown` file and the AI extracts candidate REQs, clarifies ambiguities, and writes canonical REQ files after your confirmation. Unsupported formats (`.pdf`, `.docx`, `.pages`, images) are rejected with conversion guidance.
+
+## Productization Status
+
+OpenDesign v0.4 is usable as a local Claude Code / Codex requirements workflow. The repository now includes the first CI-ready building blocks for team adoption:
+
+- `scripts/opendesign_check.py` for repeatable local and CI reports.
+- `.github/workflows/opendesign-check.yml` as a GitHub Actions template.
+- `.github/scripts/comment-opendesign-report.js` for stable PR comment publishing.
+- GitHub owner mentions in PR comments from `opendesign/ownership.yaml` or `.github/CODEOWNERS`.
+- `schemas/` for REQ frontmatter, `index.yaml`, and `context/current.json`.
+- `docs/ci-pr-checks.md` for setup and evidence-quality guidance.
+- `examples/sample-project/` as a minimal runnable demo.
+
+Still planned:
+
+- Optional GitHub issue creation for follow-up tasks.
+- Optional Linear/Jira adapters for teams that want external task creation.
+- A standalone public demo repository that shows the full change-impact-check loop.
 
 ## Upgrading from v0.2
 
@@ -94,7 +165,14 @@ If you want other people to clone this repository and use it with Codex, keep th
 - `.codex/hooks.json`
 - `.codex/hooks/`
 - `.codex/config.toml`
+- `.github/workflows/opendesign-check.yml`
+- `.github/scripts/comment-opendesign-report.js`
+- `scripts/opendesign_check.py`
+- `schemas/`
+- `examples/sample-project/`
 - `README.md`
+- `README.zh-CN.md`
+- `docs/ci-pr-checks.md`
 
 If you also want Claude Code support, keep:
 
@@ -160,5 +238,6 @@ After opening the repo in Codex, run `/hooks` once and approve the project hooks
 
 - [Release Notes](RELEASE.md)
 - [Agent Instructions](AGENTS.md)
+- [CI and PR Checks](docs/ci-pr-checks.md)
 
 License is not specified in this repository yet.
