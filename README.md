@@ -76,6 +76,20 @@ For the fastest value check, use an existing requirements document:
 
 This path shows the core loop: import requirements, record a change, analyze impact, and check whether implementation still satisfies the latest acceptance criteria.
 
+## Live Demo
+
+The standalone demo repository shows the full OpenDesign loop in GitHub:
+
+- Repository: [YzAzi/opendesign-demo](https://github.com/YzAzi/opendesign-demo)
+- Failing drift PR: `demo/drift-magic-link` -> `main`
+- Passing fix PR: `demo/fix-magic-link` -> `demo/drift-magic-link`
+
+The failing PR intentionally adds `REQ-002` for magic-link login without updating implementation code. OpenDesign Check should fail, publish a PR comment with partial AC coverage, and mention the auth owner.
+
+The passing PR implements and tests magic-link login. OpenDesign Check should pass with all REQ-002 acceptance criteria covered.
+
+If the GitHub PR page shows `This branch has no conflicts with the base branch`, that only means the branch can merge cleanly. The OpenDesign result is the `OpenDesign Check / Validate requirements and drift` status check. A drift demo is working correctly when that check is red on the failing PR and green on the fix PR.
+
 ## Positioning
 
 OpenDesign is closest to a requirements governance layer for AI coding agents.
@@ -113,24 +127,6 @@ init → discover → prd → @opendesign-context → review → advise → chan
 
 `/opendesign:import` is a standalone entry point: provide a `.txt`, `.md`, or `.markdown` file and the AI extracts candidate REQs, clarifies ambiguities, and writes canonical REQ files after your confirmation. Unsupported formats (`.pdf`, `.docx`, `.pages`, images) are rejected with conversion guidance.
 
-## Productization Status
-
-OpenDesign v0.4 is usable as a local Claude Code / Codex requirements workflow. The repository now includes the first CI-ready building blocks for team adoption:
-
-- `scripts/opendesign_check.py` for repeatable local and CI reports.
-- `.github/workflows/opendesign-check.yml` as a GitHub Actions template.
-- `.github/scripts/comment-opendesign-report.js` for stable PR comment publishing.
-- GitHub owner mentions in PR comments from `opendesign/ownership.yaml` or `.github/CODEOWNERS`.
-- `schemas/` for REQ frontmatter, `index.yaml`, and `context/current.json`.
-- `docs/ci-pr-checks.md` for setup and evidence-quality guidance.
-- `examples/sample-project/` as a minimal runnable demo.
-
-Still planned:
-
-- Optional GitHub issue creation for follow-up tasks.
-- Optional Linear/Jira adapters for teams that want external task creation.
-- A standalone public demo repository that shows the full change-impact-check loop.
-
 ## Upgrading from v0.2
 
 If your `opendesign/prd.md` still has embedded `### REQ-NNN` chapters:
@@ -155,51 +151,6 @@ opendesign/
 ├── modules/                # Module descriptions
 └── changes/                # Change records
 ```
-
-## Publish to GitHub
-
-If you want other people to clone this repository and use it with Codex, keep the project-level Codex files in Git:
-
-- `AGENTS.md`
-- `.codex/agents/`
-- `.codex/hooks.json`
-- `.codex/hooks/`
-- `.codex/config.toml`
-- `.github/workflows/opendesign-check.yml`
-- `.github/scripts/comment-opendesign-report.js`
-- `scripts/opendesign_check.py`
-- `schemas/`
-- `examples/sample-project/`
-- `README.md`
-- `README.zh-CN.md`
-- `docs/ci-pr-checks.md`
-
-If you also want Claude Code support, keep:
-
-- `.claude-plugin/`
-- `.claude/settings.json`
-- `.claude/commands/`
-- `.claude/skills/`
-
-If you use Trellis and want to keep only the runtime-required project configuration, keep:
-
-- `.trellis/.gitignore`
-- `.trellis/.version`
-- `.trellis/config.yaml`
-- `.trellis/scripts/`
-- `.trellis/spec/`
-- `.trellis/workflow.md`
-
-Do not publish local-only files such as:
-
-- `.claude/settings.local.json`
-- `.trellis/.developer`
-- `.trellis/.current-task`
-- `.trellis/.runtime/`
-- `.trellis/.template-hashes.json`
-- `.trellis/tasks/`
-- `.trellis/workspace/`
-- `__pycache__/` and `*.pyc`
 
 ## Use With Codex
 
@@ -238,6 +189,7 @@ After opening the repo in Codex, run `/hooks` once and approve the project hooks
 
 - [Release Notes](RELEASE.md)
 - [Agent Instructions](AGENTS.md)
-- [CI and PR Checks](docs/ci-pr-checks.md)
+- [GitHub Actions Integration](docs/integrations/github-actions.md)
+- [Standalone Demo](https://github.com/YzAzi/opendesign-demo)
 
 License is not specified in this repository yet.

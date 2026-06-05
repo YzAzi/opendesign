@@ -1,5 +1,0 @@
-{"file": ".trellis/tasks/archive/2026-05/05-22-05-22-v0-4-priority-planning/prd.md", "reason": "v0.4 planning PRD — authoritative spec for import command (format, flow, frontmatter, conflict rules)"}
-{"file": ".claude-plugin/skills/opendesign-import/SKILL.md", "reason": "Plugin skill implementation — verify 8-step flow completeness"}
-{"file": ".claude/skills/opendesign/import/SKILL.md", "reason": "Fallback skill implementation — verify consistency with plugin skill"}
-{"file": ".codex/agents/opendesign-import.toml", "reason": "Codex agent implementation — verify TOML structure and content parity"}
-{"file": ".claude-plugin/plugin.json", "reason": "Verify import registered in skills and commands"}

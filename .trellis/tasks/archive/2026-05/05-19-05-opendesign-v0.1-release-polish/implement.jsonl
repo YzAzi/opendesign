@@ -1,6 +1,0 @@
-{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/bug-list.md", "reason": "Bug list — BUG-001到BUG-004的详细描述和修复要求"}
-{"file": ".trellis/tasks/archive/2026-05/05-19-05-19-04-opendesign-mvp-validation/validation-report.md", "reason": "Validation report — 5.3-5.6 Trellis Bridge FAIL项需修复后复跑"}
-{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "Bridge文档 — Section 1.1 Point B/C 约定，修复需对齐此文档"}
-{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-context-rules.md", "reason": "Core Spec规则5 — Trellis检测的规范源头"}
-{"file": ".trellis/tasks/05-15-00-product-discovery/research/core-spec-prd-template.md", "reason": "Core Spec prd模板 — 用于修复BUG-004的有效值范围"}
-{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Skill/Agent结构约定 — 修改skill/agent时的格式规范"}

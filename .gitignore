@@ -1,4 +1,5 @@
 docs/opendesign-prd.md
+docs/maintenance/
 
 # Python caches
 __pycache__/
@@ -19,7 +20,6 @@ __pycache__/
 
 # Local Trellis task state and history
 .trellis/tasks/*
-!.trellis/tasks/archive/
 
 # Optional local planning artifacts
 .trellis/workspace/

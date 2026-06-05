@@ -1,6 +1,0 @@
-{"file": ".trellis/spec/guides/index.md", "reason": "Guide index for cross-cutting concerns"}
-{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "OpenDesign-Trellis bridge conventions"}
-{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Cross-layer thinking guide"}
-{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "Code reuse thinking guide"}
-{"file": ".trellis/spec/backend/index.md", "reason": "Backend spec index"}
-{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend spec index"}

@@ -1,8 +1,0 @@
-{"file": ".trellis/spec/guides/index.md", "reason": "Thinking guides index — cross-cutting context for all layers"}
-{"file": ".trellis/spec/guides/opendesign-trellis-bridge.md", "reason": "OpenDesign-Trellis bridge conventions — plugin/skill/agent patterns"}
-{"file": ".trellis/tasks/archive/2026-05/05-22-05-22-v0-4-priority-planning/prd.md", "reason": "v0.4 planning PRD — full import command spec (8 steps, format checks, conflict handling, frontmatter schema)"}
-{"file": ".claude/skills/opendesign/migrate/SKILL.md", "reason": "Reference implementation — write+confirm pattern, dir creation, index sync"}
-{"file": ".claude/skills/opendesign/check/SKILL.md", "reason": "Reference implementation — structured report output, degradation strategy"}
-{"file": ".codex/agents/opendesign-check.toml", "reason": "Reference implementation — Codex agent format, read-only agent pattern"}
-{"file": ".claude-plugin/plugin.json", "reason": "Current plugin manifest — skills and commands lists to update"}
-{"file": ".claude-plugin/commands/opendesign/migrate.md", "reason": "Plugin command format reference"}

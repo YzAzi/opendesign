@@ -1,9 +1,0 @@
-{"file": "README.md", "reason": "Verify command list, version info, install instructions are current"}
-{"file": "RELEASE.md", "reason": "Verify v0.4 status section, release history, future plans table"}
-{"file": ".claude-plugin/plugin.json", "reason": "Verify skills/commands arrays include import, metadata complete"}
-{"file": "AGENTS.md", "reason": "Verify agent instructions reflect current command set"}
-{"file": ".claude-plugin/skills/opendesign-import/SKILL.md", "reason": "Verify plugin import skill exists and complete"}
-{"file": ".claude/skills/opendesign/import/SKILL.md", "reason": "Verify fallback import skill exists and complete"}
-{"file": ".codex/agents/opendesign-import.toml", "reason": "Verify Codex import agent exists and complete"}
-{"file": ".claude-plugin/commands/opendesign/import.md", "reason": "Verify plugin import command dispatcher exists"}
-{"file": ".claude/commands/opendesign/import.md", "reason": "Verify fallback import command dispatcher exists"}

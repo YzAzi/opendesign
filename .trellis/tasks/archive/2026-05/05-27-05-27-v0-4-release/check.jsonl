@@ -1,3 +1,0 @@
-{"file": "RELEASE.md", "reason": "Verify release notes draft integrated correctly"}
-{"file": "README.md", "reason": "Verify command list and install instructions consistent with RELEASE.md"}
-{"file": ".claude-plugin/plugin.json", "reason": "Verify metadata matches release version"}
